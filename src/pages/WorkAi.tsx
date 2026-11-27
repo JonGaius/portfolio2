@@ -6,6 +6,7 @@ import { TermTree } from '../components/TermTree'
 import { useEnterLock } from '../lib/lock'
 import { aiWorks } from '../data/aiWorks'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
+import { useScrollToElement } from '../lib/smooth-scroll'
 import t from './Works.module.scss'
 import s from './WorkAi.module.scss'
 
@@ -20,6 +21,16 @@ export default function WorkAi() {
   const work = aiWorks[index]
   const pane = useRef<HTMLDivElement>(null)
   const first = useRef(true)
+  const scrollToEl = useScrollToElement()
+
+  // à chaque changement de projet (arbre, « next », j/k), le README s'affiche depuis son début
+  const shownIndex = useRef(index)
+  useEffect(() => {
+    if (shownIndex.current === index) return
+    shownIndex.current = index
+    scrollToEl(pane.current)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index])
 
   // impression du README : chaque bloc arrive à la suite, comme une sortie de `cat`
   useLayoutEffect(() => {
@@ -57,7 +68,6 @@ export default function WorkAi() {
   const select = (slug: string) => {
     const i = aiWorks.findIndex((w) => w.slug === slug)
     if (i >= 0) setIndex(i)
-    pane.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (

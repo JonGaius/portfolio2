@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, XIcon } from '@phosphor-icons/react'
 import type { WebApp } from '../data/webApps'
+import { resetScroll } from '../lib/smooth-scroll'
 import s from './CaseStudy.module.scss'
 
 const STATUS = { online: '● online', soon: '◐ coming soon', prototype: '◇ prototype', research: '◆ PhD research' } as const
@@ -23,8 +24,9 @@ export function CaseStudy({ w, root, prev, next, onOpen, onProgress }: Props) {
   const progress = useRef(onProgress)
   progress.current = onProgress
   useEffect(() => scrollYProgress.on('change', (v) => progress.current?.(v)), [scrollYProgress])
-  useEffect(() => {
-    root.current?.scrollTo({ top: 0 })
+  // chaque fiche s'ouvre en haut (resetScroll tient aussi pendant l'inertie d'un glissement sur iOS)
+  useLayoutEffect(() => {
+    resetScroll(root.current)
   }, [w.slug, root])
 
   // lightbox : ← → esc
