@@ -4,7 +4,7 @@ import { leave } from '../lib/leave'
 import { lock, unlock } from '../lib/lock'
 import { useCurtain } from './Curtain'
 import { typeInPrompt } from './Prompt'
-import { IDENTITY_ROUTES, isTerminalRoute } from '../lib/terminal'
+import { isTerminalRoute } from '../lib/terminal'
 
 /**
  * Intercepte tous les liens internes du site (avant React Router) :
@@ -38,10 +38,8 @@ export function LinkOrchestrator() {
       const exit =
         current.current === '/' && isTerminalRoute(to)
           ? typeInPrompt('clear')
-          : (isTerminalRoute(current.current) && to === '/') ||
-              IDENTITY_ROUTES.includes(to) ||
-              IDENTITY_ROUTES.includes(current.current)
-            ? Promise.resolve() // la page de départ/arrivée joue sa propre transition
+          : isTerminalRoute(current.current) && to === '/'
+            ? Promise.resolve() // le terminal joue sa propre transition de sortie
             : leave(a, to)
       exit
         .then(() => {

@@ -9,6 +9,7 @@ import { useEnterLock } from '../lib/lock'
 import { draftProjects, repos, stickies } from '../data/draft'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
 import { go } from '../lib/nav'
+import { useAppWindow, windowIn } from '../hooks/useAppWindow'
 import s from './WorkDraft.module.scss'
 
 // ───────── fond : papier froissé puis lissé (bruit fractal + éclairage rasant, en tuile SVG)
@@ -80,11 +81,9 @@ function layout(): Node[] {
  */
 export default function WorkDraft() {
   useEnterLock('work-draft', 1.3)
-  const win = useRef<HTMLDivElement>(null)
   const board = useRef<HTMLDivElement>(null)
   const world = useRef<HTMLDivElement>(null)
-  const [zoomed, setZoomed] = useState(false)
-  const minimized = useRef(false)
+  const { win, zoomed, toggleZoom, close, minimize, onExit } = useAppWindow()
   const [nodes, setNodes] = useState<Node[]>(layout)
   const view = useRef({ x: 40, y: 40, k: 0.55 })
   const [zoomPct, setZoomPct] = useState(55)
@@ -140,7 +139,7 @@ export default function WorkDraft() {
   useLayoutEffect(() => {
     if (prefersReducedMotion() || !win.current) return
     const ctx = gsap.context(() => {
-      gsap.from(win.current, { scale: 0.92, y: 24, opacity: 0, duration: 0.6, ease: 'expo.out', delay: 0.1, clearProps: 'transform' })
+      windowIn(win.current)
       gsap.from('[data-node]', { opacity: 0, scale: 0.7, y: 40, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.03, delay: 0.45 })
       const v = view.current
       const end = { ...v }
@@ -244,13 +243,6 @@ export default function WorkDraft() {
     return () => removeEventListener('keydown', onKey)
   }, [zoomAt, fit])
 
-  const minimize = () => {
-    const el = win.current
-    if (!el || prefersReducedMotion()) return go('/my-works')
-    minimized.current = true
-    gsap.to(el, { scaleX: 0.12, scaleY: 0.04, y: innerHeight * 0.45, opacity: 0, duration: 0.55, ease: 'power3.in', transformOrigin: '50% 100%', onComplete: () => go('/my-works') })
-  }
-
   const center = () => {
     const el = board.current!
     return [el.clientWidth / 2, el.clientHeight / 2] as const
@@ -260,19 +252,15 @@ export default function WorkDraft() {
     <Page
       className={s.page}
       terminal
-      onExit={() =>
-        minimized.current || prefersReducedMotion() || !win.current
-          ? undefined
-          : new Promise<void>((resolve) => void gsap.to(win.current, { scale: 0.94, opacity: 0, duration: 0.28, ease: 'power2.in', onComplete: resolve }))
-      }
+      onExit={onExit}
     >
       <DualBack app="jiro" />
       <MacWindow
         ref={win}
         title="jiro — ~/my-works/draft · when I’m bored"
         zoomed={zoomed}
-        onZoom={() => setZoomed((z) => !z)}
-        onClose={() => go('/my-works')}
+        onZoom={toggleZoom}
+        onClose={close}
         onMinimize={minimize}
       >
         <div ref={board} className={s.board} style={{ backgroundImage: tile }} data-dark={dark || undefined} onPointerDown={startPan} data-lenis-prevent>

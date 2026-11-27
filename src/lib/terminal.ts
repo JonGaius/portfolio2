@@ -100,19 +100,3 @@ export function pullDown(el: HTMLElement) {
     )
   })
 }
-
-/** l'écran du terminal s'effondre en un point lumineux au centre (vers une sous-page à identité) */
-export function collapseToPoint(el: HTMLElement) {
-  if (prefersReducedMotion()) return Promise.resolve()
-  gsap.set(el, { transformOrigin: `50% ${scrollY + innerHeight / 2}px` })
-  return new Promise<void>((resolve) => {
-    gsap
-      .timeline({ onComplete: resolve })
-      .to(el, { scaleY: 0.01, filter: 'brightness(4)', duration: 0.28, ease: 'power3.in' })
-      .to(el, { scaleX: 0.01, duration: 0.22, ease: 'power3.in' })
-      .to(el, { opacity: 0, duration: 0.12 })
-  })
-}
-
-/** sous-pages qui ont leur propre identité (et leur propre transition) */
-export const IDENTITY_ROUTES: string[] = []

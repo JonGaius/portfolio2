@@ -5,7 +5,7 @@ import { TermTree } from '../components/TermTree'
 import { useEnterLock } from '../lib/lock'
 import { categories, type WorkCategory } from '../data/works'
 import { papers } from '../data/papers'
-import { collapseToPoint, IDENTITY_ROUTES, isTerminal } from '../lib/terminal'
+import { isTerminal } from '../lib/terminal'
 import { navState, go } from '../lib/nav'
 import { logoAscii, logoFullAscii } from '../lib/ascii'
 import { prefersReducedMotion } from '../lib/gsap'
@@ -443,7 +443,7 @@ export default function Works() {
   }
 
   return (
-    <Page className={s.page} terminal onExit={(el, next) => (next && IDENTITY_ROUTES.includes(next) ? collapseToPoint(el) : undefined)}>
+    <Page className={s.page} terminal>
       <div className={s.screen} onClick={() => focusField(field.current)}>
         <div className={s.window}>
         <TermBar title="jonathan@gaius — ~/my-works — jksh" />

@@ -23,6 +23,7 @@ import { useTheme } from '../lib/theme'
 import { uiuxProjects } from '../data/uiux'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
 import { go } from '../lib/nav'
+import { useAppWindow, windowIn } from '../hooks/useAppWindow'
 import s from './WorkUiux.module.scss'
 
 // ───────── calques : chaque élément de la toile s'enregistre (position, rotation, taille)
@@ -94,10 +95,8 @@ const slotsFor = (n: number) =>
  */
 export default function WorkUiux() {
   useEnterLock('work-uiux', 1.3)
-  const win = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLDivElement>(null)
-  const [zoomed, setZoomed] = useState(false)
-  const minimized = useRef(false)
+  const { win, zoomed, toggleZoom, minimize, onExit } = useAppWindow()
   const [selected, setSelected] = useState<string | null>(null)
   const layers = useRef(new Map<string, Layer>())
   const [, force] = useState(0)
@@ -137,18 +136,12 @@ export default function WorkUiux() {
   }, [])
 
   const quit = useCallback(() => go('/my-works'), [])
-  const minimize = useCallback(() => {
-    const el = win.current
-    if (!el || prefersReducedMotion()) return go('/my-works')
-    minimized.current = true
-    gsap.to(el, { scaleX: 0.12, scaleY: 0.04, y: innerHeight * 0.45, opacity: 0, duration: 0.55, ease: 'power3.in', transformOrigin: '50% 100%', onComplete: () => go('/my-works') })
-  }, [])
 
   // ouverture de l'app
   useLayoutEffect(() => {
     if (prefersReducedMotion() || !win.current) return
     const ctx = gsap.context(() => {
-      gsap.from(win.current, { scale: 0.92, y: 24, opacity: 0, duration: 0.6, ease: 'expo.out', delay: 0.1, clearProps: 'transform' })
+      windowIn(win.current)
       gsap.from('[data-panel]', { opacity: 0, duration: 0.4, stagger: 0.08, delay: 0.45 })
     }, win)
     return () => ctx.revert()
@@ -257,21 +250,17 @@ export default function WorkUiux() {
     <Page
       className={s.page}
       terminal
-      onExit={() =>
-        minimized.current || prefersReducedMotion() || !win.current
-          ? undefined
-          : new Promise<void>((resolve) => void gsap.to(win.current, { scale: 0.94, opacity: 0, duration: 0.28, ease: 'power2.in', onComplete: resolve }))
-      }
+      onExit={onExit}
     >
       <DualBack app="jigma" />
       <CanvasCtx.Provider value={{ selected, select: setSelected, register, canvas, record, open }}>
         <div ref={win} className={s.window} data-zoomed={zoomed || undefined}>
           {/* barre de titre macOS */}
-          <div className={s.titlebar} onDoubleClick={() => setZoomed((z) => !z)}>
+          <div className={s.titlebar} onDoubleClick={toggleZoom}>
             <div className={s.lights}>
               <button className={s.red} aria-label="Close jigma" title="close" onClick={quit} />
               <button className={s.yellow} aria-label="Minimize" title="minimize" onClick={minimize} />
-              <button className={s.green} aria-label="Zoom" title="zoom" onClick={() => setZoomed((z) => !z)} />
+              <button className={s.green} aria-label="Zoom" title="zoom" onClick={toggleZoom} />
             </div>
             <p className={s.winTitle}>jigma — ~/my-works/ui-ux</p>
             <button className={s.backBtn} onClick={quit} title="back to the terminal (esc)">

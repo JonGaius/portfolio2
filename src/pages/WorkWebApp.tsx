@@ -9,6 +9,7 @@ import { useTheme } from '../lib/theme'
 import { webApps } from '../data/webApps'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
 import { go } from '../lib/nav'
+import { useAppWindow, windowIn } from '../hooks/useAppWindow'
 import s from './WorkWebApp.module.scss'
 
 const FILE = 'web-app/projects.md'
@@ -27,8 +28,7 @@ export default function WorkWebApp() {
   const [cmd, setCmd] = useState<string | null>(null) // ligne de commande `:` (null = fermée)
   const [message, setMessage] = useState(`"${FILE}" ${webApps.length + 6}L, ${webApps.reduce((n, w) => n + w.description.length, 0)}B`)
   const buffer = useRef<HTMLDivElement>(null)
-  const win = useRef<HTMLDivElement>(null)
-  const [zoomed, setZoomed] = useState(false) // bouton vert : plein écran
+  const { win, zoomed, toggleZoom, minimize, onExit } = useAppWindow()
   const { theme, toggle: toggleTheme } = useTheme()
   const cmdField = useRef<HTMLInputElement>(null)
   // buffers ouverts (onglets) : chaque projet s'ouvre comme un fichier .md
@@ -61,31 +61,13 @@ export default function WorkWebApp() {
     setTimeout(() => go('/my-works'), 260)
   }, [])
 
-  // bouton jaune : la fenêtre file vers le dock (bas de l'écran) puis on revient au terminal
-  const minimize = useCallback(() => {
-    const el = win.current
-    if (!el || prefersReducedMotion()) return go('/my-works')
-    minimized.current = true
-    gsap.to(el, {
-      scaleX: 0.12,
-      scaleY: 0.04,
-      y: innerHeight * 0.45,
-      opacity: 0,
-      duration: 0.55,
-      ease: 'power3.in',
-      transformOrigin: '50% 100%',
-      onComplete: () => go('/my-works'),
-    })
-  }, [])
-  const minimized = useRef(false)
-
   // ouverture de vim : les lignes du buffer « se chargent » de haut en bas
   useLayoutEffect(() => {
     if (prefersReducedMotion() || !buffer.current) return
     const lines = buffer.current.querySelectorAll('[data-ln]')
     // context + revert : en StrictMode l'effet tourne deux fois, un `from` seulement tué laisserait les lignes invisibles
     const ctx = gsap.context(() => {
-      gsap.from(win.current, { scale: 0.92, y: 24, opacity: 0, duration: 0.6, ease: 'expo.out', delay: 0.1, clearProps: 'transform' })
+      windowIn(win.current)
       gsap.from(lines, { autoAlpha: 0, duration: 0.01, stagger: 0.022, delay: 0.45 })
     })
     return () => ctx.revert()
@@ -217,23 +199,16 @@ export default function WorkWebApp() {
     <Page
       className={s.page}
       terminal
-      // fermeture : la fenêtre se réduit et s'efface (sauf si elle file déjà vers le dock)
-      onExit={() =>
-        minimized.current || prefersReducedMotion() || !win.current
-          ? undefined
-          : new Promise<void>((resolve) =>
-              void gsap.to(win.current, { scale: 0.94, opacity: 0, duration: 0.28, ease: 'power2.in', onComplete: resolve }),
-            )
-      }
+      onExit={onExit}
     >
       <DualBack app="jvim" />
       <div ref={win} className={s.window} data-zoomed={zoomed || undefined}>
         {/* barre de titre macOS */}
-        <div className={s.titlebar} onDoubleClick={() => setZoomed((z) => !z)}>
+        <div className={s.titlebar} onDoubleClick={toggleZoom}>
           <div className={s.lights}>
             <button className={s.red} aria-label="Close the editor" title="close (:q)" onClick={quit} />
             <button className={s.yellow} aria-label="Minimize" title="minimize" onClick={minimize} />
-            <button className={s.green} aria-label="Zoom" title="zoom" onClick={() => setZoomed((z) => !z)} />
+            <button className={s.green} aria-label="Zoom" title="zoom" onClick={toggleZoom} />
           </div>
           <p className={s.winTitle}>jvim — ~/my-works/web-app/projects.md</p>
           <button className={s.backBtn} onClick={quit} title="back to the terminal (:q / esc)">
