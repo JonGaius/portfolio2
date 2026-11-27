@@ -25,13 +25,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
+      # pnpm version: from package.json (packageManager)
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: pnpm
@@ -53,7 +52,7 @@ jobs:
 
       - name: Check out the site repository
         if: steps.token.outputs.ok == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: JonGaius/jongaius.github.io
           token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
