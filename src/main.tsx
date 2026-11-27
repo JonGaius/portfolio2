@@ -8,10 +8,10 @@ import '@fontsource/cormorant/400-italic.css'
 import '@fontsource/cormorant/500.css'
 import '@fontsource/cormorant/600.css'
 import '@fontsource/cormorant/700.css'
-import './styles/global.scss'
+import '@/styles/global.scss'
 
-import { registerGsap } from './lib/gsap'
-import App from './App'
+import { registerGsap } from '@/lib/gsap'
+import App from '@/app/App'
 
 registerGsap()
 

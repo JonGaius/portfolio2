@@ -38,6 +38,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # types, lint and formatting: a failing check never reaches the site
+      - run: pnpm check
+
       - run: pnpm build
 
       - name: Is the deploy token set?
