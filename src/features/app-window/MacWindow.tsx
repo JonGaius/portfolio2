@@ -13,10 +13,7 @@ type Props = {
 }
 
 /** fenêtre macOS (feux tricolores, titre, « ← cd .. ») — jiro et suivantes */
-export const MacWindow = forwardRef<HTMLDivElement, Props>(function MacWindow(
-  { title, zoomed, onZoom, onClose, onMinimize, children, className = '' },
-  ref,
-) {
+export const MacWindow = forwardRef<HTMLDivElement, Props>(function MacWindow({ title, zoomed, onZoom, onClose, onMinimize, children, className = '' }, ref) {
   return (
     <div ref={ref} className={`${s.window} ${className}`} data-zoomed={zoomed || undefined}>
       <div className={s.titlebar} onDoubleClick={onZoom}>

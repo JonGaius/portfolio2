@@ -45,7 +45,12 @@ export default function WorkAi() {
     if (cmd) {
       const text = cmd.dataset.cmd ?? ''
       const o = { i: 0 }
-      tl.fromTo(o, { i: 0 }, { i: text.length, duration: text.length * 0.018, ease: 'none', onUpdate: () => void (cmd.textContent = text.slice(0, Math.round(o.i))) }, 0)
+      tl.fromTo(
+        o,
+        { i: 0 },
+        { i: text.length, duration: text.length * 0.018, ease: 'none', onUpdate: () => void (cmd.textContent = text.slice(0, Math.round(o.i))) },
+        0,
+      )
     }
     return () => void tl.kill()
   }, [index])

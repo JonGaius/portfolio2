@@ -5,10 +5,7 @@ import { gsap, SCRAMBLE_CHARS, prefersReducedMotion } from '@/lib/gsap'
 type Props = Omit<LinkProps, 'children'> & { text: string; children?: ReactNode }
 
 /** Lien façon terminal : le texte se « re-compile » au survol. */
-export const ScrambleLink = forwardRef<HTMLAnchorElement, Props>(function ScrambleLink(
-  { text, children, onMouseEnter, onFocus, ...rest },
-  ref,
-) {
+export const ScrambleLink = forwardRef<HTMLAnchorElement, Props>(function ScrambleLink({ text, children, onMouseEnter, onFocus, ...rest }, ref) {
   const label = useRef<HTMLSpanElement>(null)
 
   const scramble = () => {
@@ -22,13 +19,7 @@ export const ScrambleLink = forwardRef<HTMLAnchorElement, Props>(function Scramb
   }
 
   return (
-    <Link
-      ref={ref}
-      aria-label={text}
-      onMouseEnter={(e) => (scramble(), onMouseEnter?.(e))}
-      onFocus={(e) => (scramble(), onFocus?.(e))}
-      {...rest}
-    >
+    <Link ref={ref} aria-label={text} onMouseEnter={(e) => (scramble(), onMouseEnter?.(e))} onFocus={(e) => (scramble(), onFocus?.(e))} {...rest}>
       <span ref={label} aria-hidden data-label>
         {text}
       </span>

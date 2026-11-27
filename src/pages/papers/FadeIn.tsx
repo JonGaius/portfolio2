@@ -1,17 +1,7 @@
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
 
-export function FadeIn({
-  children,
-  delay = 0,
-  className,
-  ...rest
-}: {
-  children: ReactNode
-  delay?: number
-  className?: string
-  'data-exit'?: boolean
-}) {
+export function FadeIn({ children, delay = 0, className, ...rest }: { children: ReactNode; delay?: number; className?: string; 'data-exit'?: boolean }) {
   return (
     <motion.div
       className={className}

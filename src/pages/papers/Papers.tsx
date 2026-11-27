@@ -71,14 +71,7 @@ export default function Papers() {
       <section className={s.wrap}>
         <header className={s.header}>
           <PathLabel to="/my-papers" text="./my-papers" className={inner.path} shared={false} />
-          <TypeLine
-            data-exit
-            className={s.title}
-            text="....Published Works..."
-            caret="|"
-            speed={60}
-            delay={base * 1000 + 100}
-          />
+          <TypeLine data-exit className={s.title} text="....Published Works..." caret="|" speed={60} delay={base * 1000 + 100} />
           <FadeIn delay={base + 0.8} className={s.standfirst} data-exit>
             <span>
               {String(papers.length).padStart(2, '0')} publications · {years.at(-1)}—{years[0]}
@@ -105,15 +98,7 @@ export default function Papers() {
                 {items.map((p, i) => {
                   const id = `${year}-${i}`
                   n++
-                  return (
-                    <Entry
-                      key={id}
-                      index={n}
-                      paper={p}
-                      open={open === id}
-                      onToggle={() => setOpen(open === id ? null : id)}
-                    />
-                  )
+                  return <Entry key={id} index={n} paper={p} open={open === id} onToggle={() => setOpen(open === id ? null : id)} />
                 })}
               </ol>
             </section>

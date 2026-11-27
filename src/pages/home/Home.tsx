@@ -102,12 +102,7 @@ export default function Home() {
         </motion.div>
         <h1 className="sr-only">Jonathan Gaius KAMBIRE</h1>
 
-        <nav
-          className={s.nav}
-          aria-label="Main"
-          onMouseLeave={() => (curtain.hide(), setCorner(false))}
-          onBlur={() => (curtain.hide(), setCorner(false))}
-        >
+        <nav className={s.nav} aria-label="Main" onMouseLeave={() => (curtain.hide(), setCorner(false))} onBlur={() => (curtain.hide(), setCorner(false))}>
           {NAV.map((n, i) => {
             const returning = from === n.to // l'élément qui revient de sa page
             return (
@@ -123,13 +118,7 @@ export default function Home() {
                   fontWeight: { duration: 0.6, delay: 0.5 },
                   opacity: { duration: 0.6, delay: 0.55 + i * 0.08 },
                 }}
-                initial={
-                  firstVisit || from === BOOK_ROUTE || isTerminalRoute(from ?? '')
-                    ? false
-                    : returning
-                      ? { fontWeight: 400 }
-                      : { opacity: 0 }
-                }
+                initial={firstVisit || from === BOOK_ROUTE || isTerminalRoute(from ?? '') ? false : returning ? { fontWeight: 400 } : { opacity: 0 }}
                 animate={{ fontWeight: 700, opacity: 1 }}
               >
                 <ScrambleLink

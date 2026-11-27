@@ -247,11 +247,7 @@ export default function WorkUiux() {
   const sel = selected ? layers.current.get(selected) : undefined
 
   return (
-    <Page
-      className={s.page}
-      terminal
-      onExit={onExit}
-    >
+    <Page className={s.page} terminal onExit={onExit}>
       <DualBack app="jigma" />
       <CanvasCtx.Provider value={{ selected, select: setSelected, register, canvas, record, open }}>
         <div ref={win} className={s.window} data-zoomed={zoomed || undefined}>
@@ -319,23 +315,23 @@ export default function WorkUiux() {
                     <span className={s.pageCount}>{p.images.length}</span>
                   </button>
                   {openPage === p.slug && (
-                  <ul>
-                    {[`${p.slug}:title`, ...p.images.map((_, i) => `${p.slug}:img${i}`)].map((id) => (
-                      <li key={id}>
-                        <button
-                          className={s.layerBtn}
-                          data-on={selected === id || undefined}
-                          onClick={() => {
-                            scrollTo(p.slug)
-                            setSelected(id)
-                          }}
-                        >
-                          {id.endsWith(':title') ? <TextTIcon /> : <ImageSquareIcon />}{' '}
-                          {id.endsWith(':title') ? 'title' : p.images[Number(id.split(':img')[1])].label}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
+                    <ul>
+                      {[`${p.slug}:title`, ...p.images.map((_, i) => `${p.slug}:img${i}`)].map((id) => (
+                        <li key={id}>
+                          <button
+                            className={s.layerBtn}
+                            data-on={selected === id || undefined}
+                            onClick={() => {
+                              scrollTo(p.slug)
+                              setSelected(id)
+                            }}
+                          >
+                            {id.endsWith(':title') ? <TextTIcon /> : <ImageSquareIcon />}{' '}
+                            {id.endsWith(':title') ? 'title' : p.images[Number(id.split(':img')[1])].label}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </div>
               ))}
@@ -363,7 +359,9 @@ export default function WorkUiux() {
                     </button>
                   )}
                 </>
-              ) : <p className={s.empty}>Select a layer on the canvas — then drag it, or rotate it with the handle.</p>}
+              ) : (
+                <p className={s.empty}>Select a layer on the canvas — then drag it, or rotate it with the handle.</p>
+              )}
             </aside>
           </div>
           {/* aperçu en grand */}
@@ -494,7 +492,19 @@ function Section({ project, index }: { project: (typeof uiuxProjects)[number]; i
 const TILTS = [-2.2, 1.6, -0.8, 2.4, -1.6, 0.9]
 
 /** une image de la toile : tombe sur la page au scroll, puis se déplace / pivote */
-function Card({ project, img, i, rest, delay }: { project: (typeof uiuxProjects)[number]; img: (typeof uiuxProjects)[number]['images'][number]; i: number; rest: number; delay: number }) {
+function Card({
+  project,
+  img,
+  i,
+  rest,
+  delay,
+}: {
+  project: (typeof uiuxProjects)[number]
+  img: (typeof uiuxProjects)[number]['images'][number]
+  i: number
+  rest: number
+  delay: number
+}) {
   const { canvas } = useCanvas()
   return (
     <motion.div

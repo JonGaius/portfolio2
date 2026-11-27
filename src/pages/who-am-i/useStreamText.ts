@@ -25,7 +25,10 @@ export function useStreamText(scope: RefObject<HTMLElement | null>, { delay = 0,
       caret.className = 'stream-caret'
       caret.setAttribute('aria-hidden', 'true')
 
-      gsap.set(splits.flatMap((s) => s.words), { opacity: 0 })
+      gsap.set(
+        splits.flatMap((s) => s.words),
+        { opacity: 0 },
+      )
 
       const tl = gsap.timeline({ delay })
       let t = 0

@@ -6,10 +6,42 @@ import s from './A11yMenu.module.scss'
 
 type Opt<K extends keyof A11y> = { key: K; label: string; hint: string; choices: [A11y[K], string][] }
 const OPTIONS: (Opt<'hand'> | Opt<'motion'> | Opt<'text'> | Opt<'cursor'>)[] = [
-  { key: 'hand', label: 'Hand', hint: 'controls move to your thumb', choices: [['right', 'right-handed'], ['left', 'left-handed']] },
-  { key: 'motion', label: 'Motion', hint: 'fewer animations', choices: [['full', 'full'], ['reduce', 'reduced']] },
-  { key: 'text', label: 'Text size', hint: 'bigger type everywhere', choices: [['normal', 'normal'], ['large', 'large']] },
-  { key: 'cursor', label: 'Cursor', hint: 'use your system cursor', choices: [['custom', '{ • }'], ['native', 'system']] },
+  {
+    key: 'hand',
+    label: 'Hand',
+    hint: 'controls move to your thumb',
+    choices: [
+      ['right', 'right-handed'],
+      ['left', 'left-handed'],
+    ],
+  },
+  {
+    key: 'motion',
+    label: 'Motion',
+    hint: 'fewer animations',
+    choices: [
+      ['full', 'full'],
+      ['reduce', 'reduced'],
+    ],
+  },
+  {
+    key: 'text',
+    label: 'Text size',
+    hint: 'bigger type everywhere',
+    choices: [
+      ['normal', 'normal'],
+      ['large', 'large'],
+    ],
+  },
+  {
+    key: 'cursor',
+    label: 'Cursor',
+    hint: 'use your system cursor',
+    choices: [
+      ['custom', '{ • }'],
+      ['native', 'system'],
+    ],
+  },
 ]
 
 /** bouton d'accessibilité (coin bas, côté de la main choisie) + panneau d'options */
@@ -60,7 +92,13 @@ export function A11yMenu() {
                 </p>
                 <div className={s.seg} role="radiogroup" aria-label={o.label}>
                   {o.choices.map(([v, t]) => (
-                    <button key={v} role="radio" aria-checked={prefs[o.key] === v} data-on={prefs[o.key] === v || undefined} onClick={() => set(o.key, v as never)}>
+                    <button
+                      key={v}
+                      role="radio"
+                      aria-checked={prefs[o.key] === v}
+                      data-on={prefs[o.key] === v || undefined}
+                      onClick={() => set(o.key, v as never)}
+                    >
                       {t}
                     </button>
                   ))}

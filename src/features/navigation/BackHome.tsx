@@ -20,13 +20,7 @@ export function BackHome() {
         >
           ←
         </motion.span>
-        <motion.span
-          layoutId="logo"
-          transition={{ layout: travel }}
-          className={s.logoWrap}
-          initial={direct ? { opacity: 0 } : false}
-          animate={{ opacity: 1 }}
-        >
+        <motion.span layoutId="logo" transition={{ layout: travel }} className={s.logoWrap} initial={direct ? { opacity: 0 } : false} animate={{ opacity: 1 }}>
           <Logo className={s.logo} />
         </motion.span>
       </Link>

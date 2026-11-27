@@ -34,7 +34,9 @@ body {
   font-family: $font-mono;
   // JetBrains Mono : ligatures actives
   font-variant-ligatures: contextual common-ligatures;
-  font-feature-settings: 'calt' 1, 'liga' 1;
+  font-feature-settings:
+    'calt' 1,
+    'liga' 1;
   font-size: 14px;
   line-height: 1.36;
   overflow-x: hidden;
@@ -118,9 +120,15 @@ html.lenis body {
 .flip-flap {
   position: absolute;
   inset: 0;
-  background: var(--shade, none), url('/img/bg-black.webp') center / cover no-repeat, var(--bg);
+  background:
+    var(--shade, none),
+    url('/img/bg-black.webp') center / cover no-repeat,
+    var(--bg);
   [data-theme='light'] & {
-    background: var(--shade, none), url('/img/bg-white.webp') center / cover no-repeat, var(--bg);
+    background:
+      var(--shade, none),
+      url('/img/bg-white.webp') center / cover no-repeat,
+      var(--bg);
   }
 }
 

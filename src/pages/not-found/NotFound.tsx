@@ -112,7 +112,14 @@ export default function NotFound() {
         </p>
 
         <div className={s.actions} data-exit>
-          <Link to="/" className={s.home} onMouseEnter={() => assemble(true)} onMouseLeave={() => assemble(false)} onFocus={() => assemble(true)} onBlur={() => assemble(false)}>
+          <Link
+            to="/"
+            className={s.home}
+            onMouseEnter={() => assemble(true)}
+            onMouseLeave={() => assemble(false)}
+            onFocus={() => assemble(true)}
+            onBlur={() => assemble(false)}
+          >
             cd ~
           </Link>
           <Link to="/my-works" className={s.alt}>

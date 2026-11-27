@@ -196,11 +196,7 @@ export default function WorkWebApp() {
   const active = webApps[cursor]
 
   return (
-    <Page
-      className={s.page}
-      terminal
-      onExit={onExit}
-    >
+    <Page className={s.page} terminal onExit={onExit}>
       <DualBack app="jvim" />
       <div ref={win} className={s.window} data-zoomed={zoomed || undefined}>
         {/* barre de titre macOS */}
@@ -215,112 +211,112 @@ export default function WorkWebApp() {
             ← cd .. <kbd>:q</kbd>
           </button>
         </div>
-      <div className={s.vim}>
-        {/* tabline */}
-        <header className={s.tabline} data-exit>
-          <button className={buf ? s.tab : s.tabActive} onClick={() => setBuf(null)}>
-            {FILE}
-          </button>
-          {tabs.map((t) => (
-            <span key={t} className={buf === t ? s.tabActive : s.tab}>
-              <button className={s.tabName} onClick={() => setBuf(t)}>
-                {t}.md
-              </button>
-              <button className={s.tabClose} aria-label={`Close ${t}.md`} onClick={() => closeBuf(t)}>
-                ×
-              </button>
-            </span>
-          ))}
-          <span className={s.tabFill} />
-          {/* bascule de thème intégrée à l'éditeur (la bascule globale est masquée ici) */}
-          <button
-            className={s.tabRight}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
-          >
-            :set bg=<b>{theme}</b>
-          </button>
-        </header>
-
-        <div className={s.body}>
-          {/* NERDTree */}
-          <aside className={s.nerd} data-exit>
-            <p className={s.nerdHead}>NERDTree</p>
-            <TermTree current="web-app" />
-          </aside>
-
-          {/* buffer */}
-          <div ref={buffer} className={s.buffer} data-lenis-prevent data-exit>
-            {buf ? (
-              (() => {
-                const i = webApps.findIndex((w) => w.slug === buf)
-                const n = webApps.length
-                return (
-                  <CaseStudy
-                    key={buf}
-                    w={webApps[i]}
-                    root={buffer}
-                    prev={webApps[(i - 1 + n) % n]}
-                    next={webApps[(i + 1) % n]}
-                    onOpen={openBuf}
-                    onProgress={(v) => setPct(Math.round(v * 100))}
-                  />
-                )
-              })()
-            ) : (
-            <>
-            {lines.map((l, i) => (
-              <div key={l.key} className={`${s.line} ${l.className ?? ''}`} data-ln data-cursorline={l.row === cursor || undefined}>
-                <span className={s.gutter}>{i + 1}</span>
-                <div className={s.code}>{l.node}</div>
-              </div>
+        <div className={s.vim}>
+          {/* tabline */}
+          <header className={s.tabline} data-exit>
+            <button className={buf ? s.tab : s.tabActive} onClick={() => setBuf(null)}>
+              {FILE}
+            </button>
+            {tabs.map((t) => (
+              <span key={t} className={buf === t ? s.tabActive : s.tab}>
+                <button className={s.tabName} onClick={() => setBuf(t)}>
+                  {t}.md
+                </button>
+                <button className={s.tabClose} aria-label={`Close ${t}.md`} onClick={() => closeBuf(t)}>
+                  ×
+                </button>
+              </span>
             ))}
-            {/* comme vim : les ~ ne remplissent que la place restante sous un fichier court */}
-            <div className={s.tildes} aria-hidden>
-              {Array.from({ length: 60 }, (_, i) => (
-                <div key={`t${i}`} className={`${s.line} ${s.tilde}`}>
-                  <span className={s.gutter}>~</span>
-                </div>
-              ))}
+            <span className={s.tabFill} />
+            {/* bascule de thème intégrée à l'éditeur (la bascule globale est masquée ici) */}
+            <button
+              className={s.tabRight}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
+            >
+              :set bg=<b>{theme}</b>
+            </button>
+          </header>
+
+          <div className={s.body}>
+            {/* NERDTree */}
+            <aside className={s.nerd} data-exit>
+              <p className={s.nerdHead}>NERDTree</p>
+              <TermTree current="web-app" />
+            </aside>
+
+            {/* buffer */}
+            <div ref={buffer} className={s.buffer} data-lenis-prevent data-exit>
+              {buf ? (
+                (() => {
+                  const i = webApps.findIndex((w) => w.slug === buf)
+                  const n = webApps.length
+                  return (
+                    <CaseStudy
+                      key={buf}
+                      w={webApps[i]}
+                      root={buffer}
+                      prev={webApps[(i - 1 + n) % n]}
+                      next={webApps[(i + 1) % n]}
+                      onOpen={openBuf}
+                      onProgress={(v) => setPct(Math.round(v * 100))}
+                    />
+                  )
+                })()
+              ) : (
+                <>
+                  {lines.map((l, i) => (
+                    <div key={l.key} className={`${s.line} ${l.className ?? ''}`} data-ln data-cursorline={l.row === cursor || undefined}>
+                      <span className={s.gutter}>{i + 1}</span>
+                      <div className={s.code}>{l.node}</div>
+                    </div>
+                  ))}
+                  {/* comme vim : les ~ ne remplissent que la place restante sous un fichier court */}
+                  <div className={s.tildes} aria-hidden>
+                    {Array.from({ length: 60 }, (_, i) => (
+                      <div key={`t${i}`} className={`${s.line} ${s.tilde}`}>
+                        <span className={s.gutter}>~</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
-            </>
+          </div>
+
+          {/* statusline + ligne de commande */}
+          <footer className={s.status} data-exit>
+            <span className={s.mode}>{cmd !== null ? 'COMMAND' : 'NORMAL'}</span>
+            <span className={s.branch}> main</span>
+            <span className={s.file}>{buf ? `web-app/${buf}.md` : FILE}</span>
+            <span className={s.fill} />
+            <span className={s.meta}>markdown</span>
+            <span className={s.meta}>utf-8</span>
+            <span className={s.pos}>{buf ? (pct <= 1 ? 'Top' : pct >= 99 ? 'Bot' : `${pct}%`) : `${active.slug} · ${cursor + 1}:1`}</span>
+          </footer>
+          <div className={s.cmdline} data-exit>
+            {cmd !== null ? (
+              <input
+                ref={cmdField}
+                className={s.cmdInput}
+                value={cmd}
+                spellCheck={false}
+                onChange={(e) => setCmd(e.target.value.startsWith(':') ? e.target.value : ':' + e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') runCmd(cmd)
+                  else if (e.key === 'Escape' || (e.key === 'Backspace' && cmd === ':')) setCmd(null)
+                  e.stopPropagation()
+                }}
+                onBlur={() => setCmd(null)}
+              />
+            ) : (
+              <span className={s.message}>
+                {message}
+                <span className={s.hint}>{buf ? 'j/k scroll · ] [ project · esc list · :q quit' : 'j/k · ⏎ open · o preview · :q quit'}</span>
+              </span>
             )}
           </div>
         </div>
-
-        {/* statusline + ligne de commande */}
-        <footer className={s.status} data-exit>
-          <span className={s.mode}>{cmd !== null ? 'COMMAND' : 'NORMAL'}</span>
-          <span className={s.branch}> main</span>
-          <span className={s.file}>{buf ? `web-app/${buf}.md` : FILE}</span>
-          <span className={s.fill} />
-          <span className={s.meta}>markdown</span>
-          <span className={s.meta}>utf-8</span>
-          <span className={s.pos}>{buf ? (pct <= 1 ? 'Top' : pct >= 99 ? 'Bot' : `${pct}%`) : `${active.slug} · ${cursor + 1}:1`}</span>
-        </footer>
-        <div className={s.cmdline} data-exit>
-          {cmd !== null ? (
-            <input
-              ref={cmdField}
-              className={s.cmdInput}
-              value={cmd}
-              spellCheck={false}
-              onChange={(e) => setCmd(e.target.value.startsWith(':') ? e.target.value : ':' + e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') runCmd(cmd)
-                else if (e.key === 'Escape' || (e.key === 'Backspace' && cmd === ':')) setCmd(null)
-                e.stopPropagation()
-              }}
-              onBlur={() => setCmd(null)}
-            />
-          ) : (
-            <span className={s.message}>
-              {message}
-              <span className={s.hint}>{buf ? 'j/k scroll · ] [ project · esc list · :q quit' : 'j/k · ⏎ open · o preview · :q quit'}</span>
-            </span>
-          )}
-        </div>
-      </div>
       </div>
     </Page>
   )

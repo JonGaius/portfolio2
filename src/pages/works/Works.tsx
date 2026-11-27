@@ -21,11 +21,33 @@ const focusField = (el: HTMLInputElement | null) => {
 const loadedAt = Date.now()
 
 const findDir = (arg = '') => {
-  const name = arg.replace(/^\.?\/?(my-works\/)?/, '').replace(/\/$/, '').toLowerCase()
+  const name = arg
+    .replace(/^\.?\/?(my-works\/)?/, '')
+    .replace(/\/$/, '')
+    .toLowerCase()
   return categories.find((c) => c.slug === name)
 }
 
-const COMMANDS = ['help', 'ls', 'tree', 'jvim', 'jigma', 'jiro', 'cd', 'open', 'cat', 'logo', 'whoami', 'neofetch', 'clear', 'pwd', 'date', 'echo', 'history', 'exit']
+const COMMANDS = [
+  'help',
+  'ls',
+  'tree',
+  'jvim',
+  'jigma',
+  'jiro',
+  'cd',
+  'open',
+  'cat',
+  'logo',
+  'whoami',
+  'neofetch',
+  'clear',
+  'pwd',
+  'date',
+  'echo',
+  'history',
+  'exit',
+]
 
 type Entry = { id: number; node: ReactNode; className?: string }
 
@@ -80,9 +102,9 @@ export default function Works() {
         <span className={s.dimText}>total {categories.length}</span>
         {categories.map((c) => (
           <span key={c.slug} className={s.lsLong}>
-            <span className={s.dimText}>drwxr-xr-x  jonathan  staff </span>
+            <span className={s.dimText}>drwxr-xr-x jonathan staff </span>
             <DirLink cat={c} onRun={(cmd) => runTypedRef.current(cmd)} />
-            <span className={s.dimText}>  {c.title}</span>
+            <span className={s.dimText}> {c.title}</span>
           </span>
         ))}
       </>
@@ -365,7 +387,19 @@ export default function Works() {
           '[ ok ] starting portfolio daemon',
         ]
         for (const l of boot) {
-          print(<span>{l.startsWith('[ ok ]') ? <><span className={s.ok}>[ ok ]</span>{l.slice(6)}</> : l}</span>, s.boot)
+          print(
+            <span>
+              {l.startsWith('[ ok ]') ? (
+                <>
+                  <span className={s.ok}>[ ok ]</span>
+                  {l.slice(6)}
+                </>
+              ) : (
+                l
+              )}
+            </span>,
+            s.boot,
+          )
           await t(90)
         }
         await t(180)
@@ -378,8 +412,7 @@ export default function Works() {
       }
       print(
         <span>
-          <span className={s.accent}>my-works</span> — four folders, four moods. type <span className={s.helpCmd}>help</span>, or
-          pick one:
+          <span className={s.accent}>my-works</span> — four folders, four moods. type <span className={s.helpCmd}>help</span>, or pick one:
         </span>,
         s.gap,
       )
@@ -445,32 +478,32 @@ export default function Works() {
     <Page className={s.page} terminal>
       <div className={s.screen} onClick={() => focusField(field.current)}>
         <div className={s.window}>
-        <TermBar title="jonathan@gaius — ~/my-works — jksh" />
-        <div ref={out} className={s.output} data-lenis-prevent>
-          {entries.map((e) => (
-            <div key={e.id} className={`${s.line} ${e.className ?? ''}`} data-exit>
-              {e.node}
-            </div>
-          ))}
+          <TermBar title="jonathan@gaius — ~/my-works — jksh" />
+          <div ref={out} className={s.output} data-lenis-prevent>
+            {entries.map((e) => (
+              <div key={e.id} className={`${s.line} ${e.className ?? ''}`} data-exit>
+                {e.node}
+              </div>
+            ))}
 
-          {/* ligne de saisie */}
-          <label className={`${s.line} ${s.inputLine}`} data-ready={ready || undefined} data-exit>
-            <Prompt />
-            <span className={s.typed}>{input}</span>
-            <span className={s.block} aria-hidden />
-            <input
-              ref={field}
-              className={s.field}
-              value={input}
-              onChange={(e) => !typing.current && setInput(e.target.value)}
-              onKeyDown={onKeyDown}
-              spellCheck={false}
-              autoComplete="off"
-              autoCapitalize="off"
-              aria-label="terminal input"
-            />
-          </label>
-        </div>
+            {/* ligne de saisie */}
+            <label className={`${s.line} ${s.inputLine}`} data-ready={ready || undefined} data-exit>
+              <Prompt />
+              <span className={s.typed}>{input}</span>
+              <span className={s.block} aria-hidden />
+              <input
+                ref={field}
+                className={s.field}
+                value={input}
+                onChange={(e) => !typing.current && setInput(e.target.value)}
+                onKeyDown={onKeyDown}
+                spellCheck={false}
+                autoComplete="off"
+                autoCapitalize="off"
+                aria-label="terminal input"
+              />
+            </label>
+          </div>
         </div>
       </div>
     </Page>

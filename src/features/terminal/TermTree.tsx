@@ -46,11 +46,7 @@ export function TermTree({ current, selected, onSelect }: Props) {
                         {j === files.length - 1 && !empty ? '└── ' : '├── '}
                       </span>
                       {onSelect && f.key !== 'readme' ? (
-                        <button
-                          className={`${s.dir} ${s.pick}`}
-                          data-selected={f.key === selected || undefined}
-                          onClick={() => onSelect(f.key)}
-                        >
+                        <button className={`${s.dir} ${s.pick}`} data-selected={f.key === selected || undefined} onClick={() => onSelect(f.key)}>
                           {f.name}
                         </button>
                       ) : (

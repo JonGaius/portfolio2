@@ -39,11 +39,26 @@ function layout(): Node[] {
   // open source
   // la zone grandit avec le nombre de rangées de dépôts (3 par rangée)
   const rows = Math.max(2, Math.ceil(repos.length / 3))
-  n.push({ id: 'f-oss', kind: 'frame', x: 60, y: 440, w: 1060, data: { label: 'open source', desc: 'github.com/JonGaius — MIT & Apache-2.0', h: 130 + rows * 270 } })
+  n.push({
+    id: 'f-oss',
+    kind: 'frame',
+    x: 60,
+    y: 440,
+    w: 1060,
+    data: { label: 'open source', desc: 'github.com/JonGaius — MIT & Apache-2.0', h: 130 + rows * 270 },
+  })
   if (!repos.length)
     n.push({ id: 'repo-empty', kind: 'sticky', x: 360, y: 640, w: 360, r: -2, data: { text: 'open source projects —\ncoming soon', color: 'yellow' } })
   repos.forEach((r, i) =>
-    n.push({ id: `repo-${r.name}`, kind: 'repo', x: 110 + (i % 3) * 340, y: 540 + Math.floor(i / 3) * 270, w: 300, r: [-1.5, 1, -0.5, 1.5, -1, 0.5][i % 6], data: r }),
+    n.push({
+      id: `repo-${r.name}`,
+      kind: 'repo',
+      x: 110 + (i % 3) * 340,
+      y: 540 + Math.floor(i / 3) * 270,
+      w: 300,
+      r: [-1.5, 1, -0.5, 1.5, -1, 0.5][i % 6],
+      data: r,
+    }),
   )
   // projets dessinés / affiches
   let fx = 1240
@@ -59,9 +74,7 @@ function layout(): Node[] {
     })
     const h = Math.max(...colY) - 440 + 20
     n.push({ id: `f-${p.slug}`, kind: 'frame', x: fx, y: 440, w: 1060, data: { label: p.title, desc: p.description, h } })
-    imgs.forEach(({ im, i, x, y }) =>
-      n.push({ id: `img-${p.slug}-${i}`, kind: 'image', x, y, w: W, r: [-2, 1.5, -1, 2, -1.5, 1][i % 6], data: im }),
-    )
+    imgs.forEach(({ im, i, x, y }) => n.push({ id: `img-${p.slug}-${i}`, kind: 'image', x, y, w: W, r: [-2, 1.5, -1, 2, -1.5, 1][i % 6], data: im }))
     fx += 1180
   })
   // post-it
@@ -252,20 +265,9 @@ export default function WorkDraft() {
   }
 
   return (
-    <Page
-      className={s.page}
-      terminal
-      onExit={onExit}
-    >
+    <Page className={s.page} terminal onExit={onExit}>
       <DualBack app="jiro" />
-      <MacWindow
-        ref={win}
-        title="jiro — ~/my-works/draft · when I’m bored"
-        zoomed={zoomed}
-        onZoom={toggleZoom}
-        onClose={close}
-        onMinimize={minimize}
-      >
+      <MacWindow ref={win} title="jiro — ~/my-works/draft · when I’m bored" zoomed={zoomed} onZoom={toggleZoom} onClose={close} onMinimize={minimize}>
         <div ref={board} className={s.board} style={{ backgroundImage: tile }} data-dark={dark || undefined} onPointerDown={startPan} data-lenis-prevent>
           <div ref={world} className={s.world} data-pan>
             {nodes.map((n) => (

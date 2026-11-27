@@ -50,9 +50,7 @@ function Shell() {
         <Cursor />
         <A11yMenu />
         {/* dans le terminal, c'est la croix de la fenêtre (TermBar) qui ramène à la home */}
-        <AnimatePresence>
-          {location.pathname !== '/' && !isTerminalRoute(location.pathname) && <BackHome key="back" />}
-        </AnimatePresence>
+        <AnimatePresence>{location.pathname !== '/' && !isTerminalRoute(location.pathname) && <BackHome key="back" />}</AnimatePresence>
         {/* voile sous le bouton retour quand le texte défile dessous */}
         {location.pathname !== '/' && !isTerminalRoute(location.pathname) && !FULLSCREEN.includes(location.pathname) && <TopScrim />}
         <AnimatePresence>{location.pathname !== '/' && !FULLSCREEN.includes(location.pathname) && <FixedContact key="contact" />}</AnimatePresence>

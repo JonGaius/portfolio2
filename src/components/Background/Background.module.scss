@@ -42,11 +42,7 @@
   --y: 45;
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    38vmax 38vmax at calc(var(--x) * 1%) calc(var(--y) * 1%),
-    var(--light),
-    transparent 70%
-  );
+  background: radial-gradient(38vmax 38vmax at calc(var(--x) * 1%) calc(var(--y) * 1%), var(--light), transparent 70%);
   mix-blend-mode: soft-light;
 }
 

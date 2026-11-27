@@ -22,12 +22,17 @@ function splitAbstract(text = '') {
   let cut = window.lastIndexOf(', ')
   if (cut < 90) cut = window.lastIndexOf(' ')
   const lead = first.slice(0, cut).replace(/[,;:]$/, '') + '…'
-  const rest = '…' + first.slice(cut).replace(/^[,\s]+/, ' ').trimStart() + (after ? ' ' + after : '')
+  const rest =
+    '…' +
+    first
+      .slice(cut)
+      .replace(/^[,\s]+/, ' ')
+      .trimStart() +
+    (after ? ' ' + after : '')
   return { lead, rest }
 }
 
-const cite = (p: Paper) =>
-  `${p.authors.join(', ')} (${p.year}). ${p.title}. In ${p.venue}. ${p.series}. https://doi.org/${p.doi}`
+const cite = (p: Paper) => `${p.authors.join(', ')} (${p.year}). ${p.title}. In ${p.venue}. ${p.series}. https://doi.org/${p.doi}`
 
 /**
  * Détails d'une publication — accordéon (inspiré d'olivierlarose.com) :

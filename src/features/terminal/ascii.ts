@@ -40,8 +40,7 @@ export function asciiFromPaths(paths: string[], vbW: number, vbH: number, cols: 
     let line = ''
     for (let x = 0; x < cols; x++) {
       let sum = 0
-      for (let yy = 0; yy < S; yy++)
-        for (let xx = 0; xx < S; xx++) sum += data[((y * S + yy) * c.width + (x * S + xx)) * 4 + 3]
+      for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) sum += data[((y * S + yy) * c.width + (x * S + xx)) * 4 + 3]
       const v = sum / (S * S * 255)
       line += RAMP[Math.min(RAMP.length - 1, Math.round(v * (RAMP.length - 1) + 0.15))]
     }

@@ -93,10 +93,6 @@ export function pullDown(el: HTMLElement) {
     .sort((a, b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)
   const targets = items.length ? items : [el]
   return new Promise<void>((resolve) => {
-    gsap.fromTo(
-      targets,
-      { y: -innerHeight },
-      { y: 0, ...CLEAR, delay: 0.06, stagger: 0.045, clearProps: 'transform', onComplete: resolve },
-    )
+    gsap.fromTo(targets, { y: -innerHeight }, { y: 0, ...CLEAR, delay: 0.06, stagger: 0.045, clearProps: 'transform', onComplete: resolve })
   })
 }

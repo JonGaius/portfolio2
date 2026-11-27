@@ -108,7 +108,6 @@ export function CaseStudy({ w, root, prev, next, onOpen, onProgress }: Props) {
 
       {second && <Shot src={second} alt={`${w.title} — screen 2`} root={root} onClick={() => setLightbox(1)} />}
 
-
       {third && <Shot src={third} alt={`${w.title} — screen 3`} root={root} onClick={() => setLightbox(2)} />}
 
       <Section n="05" title="outcome" root={root}>

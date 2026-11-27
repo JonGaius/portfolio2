@@ -16,15 +16,7 @@ const BRACE_PATH =
 
 function Brace({ flip, className, innerRef }: { flip?: boolean; className: string; innerRef: React.Ref<SVGSVGElement> }) {
   return (
-    <svg
-      ref={innerRef}
-      className={className}
-      viewBox="20.9 0 19.1 40"
-      width={BRACE_W}
-      height={BRACE_H}
-      fill="currentColor"
-      data-flip={flip || undefined}
-    >
+    <svg ref={innerRef} className={className} viewBox="20.9 0 19.1 40" width={BRACE_W} height={BRACE_H} fill="currentColor" data-flip={flip || undefined}>
       <path d={BRACE_PATH} />
     </svg>
   )
@@ -66,8 +58,7 @@ export function Cursor() {
     const reduce = prefersReducedMotion()
     const fast = reduce ? 0.01 : 0.08
     const slow = reduce ? 0.01 : 0.38
-    const mk = (el: Element | null, prop: string, d: number) =>
-      gsap.quickTo(el, prop, { duration: d, ease: 'power3.out' })
+    const mk = (el: Element | null, prop: string, d: number) => gsap.quickTo(el, prop, { duration: d, ease: 'power3.out' })
 
     // centrage + miroir via GSAP : il neutralise les propriétés CSS translate/scale
     gsap.set([left.current, right.current], { xPercent: -50, yPercent: -50, transformOrigin: '50% 50%' })
