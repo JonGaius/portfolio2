@@ -1,0 +1,59 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// gabarit commun aux pages intérieures (maquettes who-am-i / my-papers)
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: clamp(6rem, 19vh, 13.25rem);
+  padding-bottom: 9rem; // place pour le contact fixé en bas
+}
+
+.column {
+  @include column($col);
+  flex: 1;
+}
+
+.columnWide {
+  @include column($col-wide);
+  flex: 1;
+}
+
+.path {
+  font-size: 14px;
+  color: var(--fg-soft);
+  margin-bottom: 0.35rem;
+  padding-left: 0.2rem;
+}
+
+.titleMono {
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  margin-bottom: 1.75rem;
+}
+
+.titleSerif {
+  font-family: $font-serif;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 3.6vw, 3.25rem);
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
+}
+
+.prose {
+  color: var(--fg-soft);
+  font-size: 14px;
+  line-height: 1.36;
+  letter-spacing: 0.012em;
+
+  p + p {
+    margin-top: 1.36em;
+  }
+  strong {
+    color: var(--fg);
+    font-weight: 700;
+  }
+}

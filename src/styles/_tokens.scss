@@ -1,0 +1,40 @@
+// ───────── design tokens ─────────
+$font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+$font-serif: 'Cormorant', 'Cormorant Garamond', Georgia, serif;
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+$col: 41rem; // who-am-i column (≈ maquette 650px @1728)
+$col-wide: 44.5rem; // papers / works column
+$gutter: 1.5rem;
+
+$bp-md: 900px;
+$bp-sm: 600px;
+
+$themes: (
+  dark: (
+    bg: #121110,
+    fg: #ead7c3,
+    fg-soft: #d9c6b2,
+    fg-muted: #a08b76,
+    fg-dim: #6e5843,
+    line: rgba(234, 215, 195, 0.42),
+    light: rgba(255, 226, 196, 0.07),
+    selection: rgba(234, 215, 195, 0.22),
+    band: #efdcc6,
+    band-fg: #121110,
+  ),
+  light: (
+    bg: #efdcc6,
+    fg: #121110,
+    fg-soft: #26221f,
+    fg-muted: #3a3430,
+    fg-dim: #6d625a,
+    line: rgba(18, 17, 16, 0.5),
+    light: rgba(255, 246, 232, 0.32),
+    selection: rgba(18, 17, 16, 0.14),
+    band: #121110,
+    band-fg: #ead7c3,
+  ),
+);

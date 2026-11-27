@@ -1,0 +1,191 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.home {
+  height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // maquette : logo y≈444, nav y≈520, contact y≈684 (centre écran 558)
+  translate: 0 1.5rem;
+}
+
+.logoWrap {
+  display: block;
+}
+
+.logo {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--fg);
+  overflow: visible;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 3.1rem;
+  margin-top: 2.6rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+
+  // survol : les autres commandes s'estompent
+  &:has(.item:hover) .itemWrap:not(:has(.item:hover)) {
+    opacity: 0.35;
+  }
+  // la bande noire passe derrière : le texte prend la couleur claire
+  &:has([data-band]:hover, [data-band]:focus-visible) .item {
+    color: var(--band-fg);
+  }
+
+  @include below($bp-sm) {
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.1rem;
+  }
+}
+
+.itemWrap {
+  transition: opacity 0.4s $ease-out;
+}
+
+.item {
+  display: inline-block;
+  position: relative;
+  transition:
+    color 0.4s $ease-out,
+    opacity 0.4s $ease-out;
+  white-space: pre;
+}
+
+.contact {
+  margin-top: 9.5rem;
+  @include below($bp-sm) {
+    margin-top: 6rem;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+// ───────── deux écrans (Surface Duo…) : le logo occupe l'écran de gauche, les liens l'écran de droite
+@mixin dual {
+  @media (horizontal-viewport-segments: 2) {
+    @content;
+  }
+}
+@include dual {
+  .home {
+    // la home n'est pas décalée à droite comme les autres pages : elle s'étale sur les deux écrans
+    margin-left: 0 !important;
+    width: 100vw !important;
+    max-width: none !important;
+  }
+  .center {
+    display: grid;
+    grid-template-columns: env(viewport-segment-width 0 0) env(viewport-segment-width 1 0);
+    column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-width 0 0));
+    align-items: center;
+    justify-items: center;
+    width: 100vw;
+    translate: none;
+    > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+  .logoWrap {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .logo {
+    width: 7rem;
+    height: 7rem;
+  }
+  .nav {
+    grid-column: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.6rem;
+    margin-top: 0;
+    padding: 0 1.5rem;
+    font-size: 1.1rem;
+  }
+  .contact {
+    grid-column: 2;
+    margin-top: 3rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem 1.4rem;
+    max-width: 100%;
+    padding-inline: 1.5rem;
+    font-size: 12.5px;
+  }
+}
+@media (screen-spanning: single-fold-vertical) {
+  .home {
+    margin-left: 0 !important;
+    width: 100vw !important;
+    max-width: none !important;
+  }
+  .center {
+    display: grid;
+    grid-template-columns: env(fold-left) env(fold-width) calc(100vw - env(fold-right));
+    align-items: center;
+    justify-items: center;
+    width: 100vw;
+    translate: none;
+    > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+  .logoWrap {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .logo {
+    width: 7rem;
+    height: 7rem;
+  }
+  .nav {
+    grid-column: 3;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.6rem;
+    margin-top: 0;
+    font-size: 1.1rem;
+  }
+  .contact {
+    grid-column: 3;
+    margin-top: 3rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem 1.4rem;
+    max-width: 100%;
+    padding-inline: 1.5rem;
+    font-size: 12.5px;
+  }
+}
+
+// gaucher sur deux écrans : liens à gauche, logo à droite
+@media (horizontal-viewport-segments: 2) {
+  :global(html[data-hand='left']) .logoWrap {
+    grid-column: 2;
+  }
+  :global(html[data-hand='left']) .nav,
+  :global(html[data-hand='left']) .contact {
+    grid-column: 1;
+  }
+}

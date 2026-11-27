@@ -1,0 +1,86 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.wrap {
+  overflow: hidden;
+}
+
+.details {
+  // aligné sur la colonne des titres (index 3rem)
+  padding: 1.75rem 0 2.75rem 3rem;
+
+  @include below($bp-sm) {
+    padding-left: 0;
+  }
+}
+
+// chapeau : première phrase de l'abstract, en grand
+.lead {
+  font-family: $font-serif;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+  line-height: 1.16;
+  letter-spacing: -0.005em;
+  color: var(--fg);
+  max-width: 30em;
+  text-wrap: pretty;
+}
+
+.line {
+  padding-bottom: 0.06em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 2rem;
+  margin-top: 2.25rem;
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: 0.5rem 0.9rem;
+  font-size: 11px;
+
+  dt {
+    color: var(--fg-dim);
+  }
+  dd {
+    color: var(--fg-soft);
+  }
+  em {
+    font-family: $font-serif;
+    font-size: 13px;
+  }
+}
+
+// le reste de l'abstract, en colonnes de journal
+.rest {
+  columns: 2 16rem;
+  column-gap: 2rem;
+  font-family: $font-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--fg-soft);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.actions {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  font-size: 12px;
+}
+
+.link {
+  color: var(--fg);
+  @include draw-underline(1px, 2px);
+}

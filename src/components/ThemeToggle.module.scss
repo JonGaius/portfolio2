@@ -1,0 +1,35 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.toggle {
+  position: fixed;
+  top: 1.75rem;
+  right: 2rem;
+  z-index: 50;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--fg-muted);
+  transition: color 0.3s $ease-out;
+
+  @include hover {
+    color: var(--fg);
+  }
+
+  @include below($bp-sm) {
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+}
+
+.key {
+  color: var(--fg-dim);
+}
+
+// gaucher : la bascule de thème passe à gauche
+:global(html[data-hand='left']) .toggle {
+  right: auto;
+  left: 2rem;
+  @include below($bp-sm) {
+    left: 1.25rem;
+  }
+}

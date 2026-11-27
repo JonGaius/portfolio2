@@ -1,0 +1,27 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 0; // au survol : derrière le contenu de la home
+  // le papier du thème opposé (même cadrage que le fond)
+  background: var(--band) url('/img/bg-black.webp') center / cover no-repeat;
+  :global([data-theme='dark']) & {
+    background-image: url('/img/bg-white.webp');
+  }
+  pointer-events: none;
+  will-change: clip-path;
+
+  // au clic : par-dessus tout (sauf le curseur)
+  &[data-state='cover'] {
+    z-index: 9000;
+  }
+
+  // fermé : vraiment caché. Le clip-path « fermé » est une ligne de hauteur nulle calculée en px
+  // avec innerHeight ; sur iOS, quand la barre d'adresse se replie au scroll, l'écran grandit et
+  // cette ligne devient une bande visible au milieu de la page.
+  &[data-state='closed'] {
+    visibility: hidden;
+  }
+}

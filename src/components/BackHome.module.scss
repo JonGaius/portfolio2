@@ -1,0 +1,109 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.wrap {
+  position: fixed;
+  top: 50%;
+  // maquette : x≈315px sur 1728 → 549px à gauche du centre
+  left: max(1.5rem, calc(50% - 34.3rem));
+  translate: 0 -50%;
+  z-index: 40;
+
+  // dès que la marge ne suffit plus (le bouton chevaucherait le contenu), il monte en haut à gauche
+  @media (max-width: 1320px) {
+    top: 1.5rem;
+    left: 1.5rem;
+    translate: none;
+  }
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  color: var(--fg-muted);
+  transition: color 0.4s $ease-out;
+
+  @include hover {
+    color: var(--fg);
+    .arrow {
+      translate: -0.5rem -0.12em;
+    }
+    .logo :global([data-part='brace']) {
+      transform: translateX(2px);
+    }
+  }
+}
+
+.logoWrap {
+  display: block;
+  color: inherit;
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 2.1rem;
+  line-height: 1;
+  translate: 0 -0.12em;
+  transition: translate 0.5s $ease-out;
+}
+
+.logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  :global([data-part]) {
+    transition: transform 0.5s $ease-out;
+  }
+
+  @include below($bp-md) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+// deux écrans (Surface Duo…) : le bouton retour trône au centre de l'écran de gauche, en grand
+@mixin dual-screen {
+  @media (horizontal-viewport-segments: 2) {
+    @content;
+  }
+}
+@include dual-screen {
+  .wrap {
+    top: 50%;
+    left: calc(env(viewport-segment-width 0 0) / 2);
+    translate: -50% -50%;
+  }
+  .arrow {
+    font-size: 3.4rem;
+  }
+  .logo {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+}
+@media (screen-spanning: single-fold-vertical) {
+  .wrap {
+    top: 50%;
+    left: calc(env(fold-left) / 2);
+    translate: -50% -50%;
+  }
+  .arrow {
+    font-size: 3.4rem;
+  }
+  .logo {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+}
+
+// gaucher : le bouton retour passe à droite (petit écran) / au centre de l'écran de droite (deux écrans)
+:global(html[data-hand='left']) .wrap {
+  @media (max-width: 1320px) {
+    left: auto;
+    right: 1.5rem;
+  }
+  @media (horizontal-viewport-segments: 2) {
+    right: auto;
+    left: calc(env(viewport-segment-left 1 0) + env(viewport-segment-width 1 0) / 2);
+  }
+}

@@ -1,0 +1,417 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// palette du terminal : variables définies par thème sur la page (Page.module.scss)
+$t-fg: var(--t-fg);
+$t-soft: var(--t-soft);
+$t-muted: var(--t-muted);
+$t-dim: var(--t-dim);
+$t-accent: var(--t-accent);
+$t-ok: var(--t-ok);
+$t-err: var(--t-err);
+
+// ───────── écran (page terminal : hauteur d'écran, la sortie défile à l'intérieur)
+.page {
+  height: 100svh;
+  overflow: hidden;
+}
+
+.screen {
+  position: relative;
+  height: 100%;
+  padding: clamp(5rem, 13vh, 8rem) 0 8.5rem;
+  cursor: text;
+  // aberration chromatique légère + lueur de phosphore
+  text-shadow: var(--t-aberration), var(--t-glow);
+  animation: flicker 7s infinite steps(1);
+
+  // lignes de balayage qui défilent
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--t-fg) 5%, transparent) 50%, transparent 100%);
+    background-size: 100% 18vh;
+    background-repeat: no-repeat;
+    animation: sweep 6s linear infinite;
+  }
+
+  @include reduced-motion {
+    animation: none;
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  width: min(66rem, 100% - 3rem);
+  height: 100%;
+  margin-inline: auto;
+}
+
+.output {
+  flex: 1;
+  min-height: 0;
+  padding: 0 0.75rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+  font-size: 14px;
+  line-height: 1.7;
+  color: $t-fg;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.line {
+  white-space: pre-wrap;
+  min-height: 1.7em;
+}
+
+// ───────── démarrage
+.boot {
+  color: $t-muted;
+}
+
+.ok {
+  color: $t-ok;
+}
+
+.ascii {
+  line-height: 1;
+  min-height: 1em;
+  white-space: pre;
+  color: $t-fg;
+  font-size: clamp(9px, 1.05vw, 14px);
+  text-shadow: var(--t-glow);
+}
+
+// dessin à la demande (`logo`) : même rendu que le logo de démarrage, à la taille du texte
+.asciiLine {
+  line-height: 1;
+  min-height: 1em;
+  white-space: pre;
+  color: var(--t-fg);
+  text-shadow: var(--t-glow);
+}
+
+.gap {
+  margin-top: 1.25rem;
+}
+
+.folders {
+  margin: 0.4rem 0 1rem;
+}
+
+// ───────── invite
+.host {
+  color: $t-muted;
+}
+
+.dir,
+.accent {
+  color: $t-accent;
+}
+
+.sigil {
+  color: $t-muted;
+}
+
+.cmd {
+  color: $t-fg;
+}
+
+.dimText,
+.dimLine {
+  color: $t-muted;
+}
+
+.err {
+  color: $t-err;
+}
+
+.pre {
+  white-space: pre;
+}
+
+// ───────── dossiers (cliquables)
+.lsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.dirLink {
+  position: relative;
+  font: inherit;
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: $t-accent;
+  text-shadow: inherit;
+  padding: 0.1rem 0.4rem;
+  margin-left: -0.4rem;
+  transition:
+    color 0.25s,
+    background 0.25s;
+
+  @include hover {
+    color: var(--t-on-accent);
+    background: $t-accent;
+    text-shadow: none;
+  }
+
+  .lsLong & {
+    font-size: inherit;
+    font-weight: 700;
+    padding: 0 0.25rem;
+    margin: 0;
+  }
+}
+
+.lsLong {
+  display: block;
+}
+
+// ───────── help / readme / neofetch
+.help {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.helpRow {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+}
+
+.helpCmd {
+  color: $t-accent;
+}
+
+.readme {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 44rem;
+}
+
+.readmeTitle {
+  font-family: $font-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: $t-fg;
+}
+
+.tags {
+  color: $t-accent;
+  font-size: 12px;
+}
+
+.neofetch {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.asciiSmall {
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  color: $t-accent;
+}
+
+.neoInfo {
+  display: grid;
+  gap: 0.05rem;
+}
+
+.neoTitle {
+  color: $t-accent;
+  font-weight: 700;
+}
+
+.neoKey {
+  color: $t-accent;
+}
+
+.inlineLink {
+  font: inherit;
+  color: $t-accent;
+  text-shadow: inherit;
+  @include draw-underline(1px, 1px);
+}
+
+// ───────── ligne de saisie : vrai <input> invisible + caret bloc
+.inputLine {
+  position: relative;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.3s;
+
+  &[data-ready] {
+    opacity: 1;
+  }
+}
+
+.typed {
+  color: $t-fg;
+}
+
+.block {
+  display: inline-block;
+  width: 0.62em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  background: $t-fg;
+  box-shadow: var(--t-glow);
+  animation: blockBlink 1.05s steps(1) infinite;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: transparent;
+  caret-color: transparent;
+  font: inherit;
+}
+
+// ───────── sous-pages (WorkCategory)
+.session {
+  width: min(66rem, 100% - 3rem);
+  margin-inline: auto;
+  padding: clamp(5rem, 13vh, 8rem) 0 0;
+
+  > :not(header) {
+    padding-inline: 0.75rem;
+  }
+  font-size: 14px;
+  line-height: 1.7;
+  color: $t-fg;
+  text-shadow: var(--t-aberration), var(--t-glow);
+}
+
+.menuWrap {
+  margin-top: 1.5rem;
+}
+
+// sous-pages : arbre à gauche, session à droite, dans la même fenêtre
+.split {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: 2rem;
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.sidebar {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--t-line);
+  text-shadow: none;
+
+  @include below($bp-md) {
+    position: static;
+    padding: 0 0 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--t-line);
+  }
+}
+
+.content {
+  min-width: 0;
+}
+
+.cdBack {
+  color: $t-accent;
+  @include draw-underline(1px, 1px);
+}
+
+// ───────── animations
+@keyframes blockBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes sweep {
+  from {
+    background-position: 0 -20vh;
+  }
+  to {
+    background-position: 0 120vh;
+  }
+}
+
+// micro-scintillement occasionnel du tube
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0.94;
+  }
+  42% {
+    opacity: 1;
+  }
+  73% {
+    opacity: 0.97;
+  }
+  74% {
+    opacity: 1;
+  }
+}
+
+// ───────── deux écrans (Surface Duo…) : l'arbre occupe l'écran de gauche, le README l'écran de droite
+@media (horizontal-viewport-segments: 2) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: fixed;
+    top: 50%;
+    left: calc(env(viewport-segment-width 0 0) / 2);
+    translate: -50% -50%;
+    width: min(22rem, env(viewport-segment-width 0 0) - 3rem);
+    padding: 0;
+    border: 0;
+    font-size: 1.05em;
+    z-index: 25;
+  }
+}
+@media (screen-spanning: single-fold-vertical) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: fixed;
+    top: 50%;
+    left: calc(env(fold-left) / 2);
+    translate: -50% -50%;
+    width: min(22rem, env(fold-left) - 3rem);
+    padding: 0;
+    border: 0;
+    z-index: 25;
+  }
+}
+
+@media (horizontal-viewport-segments: 2) {
+  :global(html[data-hand='left']) .sidebar {
+    left: calc(env(viewport-segment-left 1 0) + env(viewport-segment-width 1 0) / 2);
+  }
+}

@@ -1,0 +1,760 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// vim : fenêtre macOS posée sur le terminal — Dracula (sombre) / Alucard, Dracula light (clair)
+.page {
+  --d-bg: #282a36;
+  --d-bg-alt: #21222c;
+  --d-line: #44475a;
+  --d-fg: #f8f8f2;
+  --d-comment: #6272a4;
+  --d-cyan: #8be9fd;
+  --d-green: #50fa7b;
+  --d-orange: #ffb86c;
+  --d-pink: #ff79c6;
+  --d-purple: #bd93f9;
+  --d-red: #ff5555;
+  --d-yellow: #f1fa8c;
+  // variables attendues par TermTree (prioritaires sur la palette du terminal)
+  --t-fg: var(--d-fg) !important;
+  --t-soft: var(--d-fg) !important;
+  --t-muted: var(--d-comment) !important;
+  --t-dim: var(--d-comment) !important;
+  --t-accent: var(--d-purple) !important;
+  --t-on-accent: var(--d-bg) !important;
+
+  :global([data-theme='light']) & {
+    --d-bg: #fffbeb;
+    --d-bg-alt: #f5efd6;
+    --d-line: #cfcfde;
+    --d-fg: #1f1f1f;
+    --d-comment: #6c664b;
+    --d-cyan: #036a96;
+    --d-green: #14710a;
+    --d-orange: #a34d14;
+    --d-pink: #a3144d;
+    --d-purple: #644ac9;
+    --d-red: #cb3a2a;
+    --d-yellow: #846e15;
+  }
+
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+// ───────── fenêtre
+.window {
+  position: relative;
+  z-index: 30; // au-dessus des lignes de balayage du terminal
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: min(78rem, 100% - 4rem);
+  height: min(86svh, 100svh - 5rem);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--d-bg);
+  color: var(--d-fg);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 40px 90px -20px rgba(0, 0, 0, 0.6),
+    0 18px 36px -18px rgba(0, 0, 0, 0.5);
+  transition:
+    width 0.55s $ease-out,
+    height 0.55s $ease-out,
+    border-radius 0.55s $ease-out;
+
+  &[data-zoomed] {
+    width: 100vw;
+    height: 100svh;
+    border-radius: 0;
+  }
+
+  @include below($bp-sm) {
+    width: 100%;
+    height: 100svh;
+    border-radius: 0;
+  }
+}
+
+.titlebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.2rem;
+  background: var(--d-bg-alt);
+  border-bottom: 1px solid color-mix(in srgb, var(--d-line) 60%, transparent);
+  user-select: none;
+}
+
+.lights {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  gap: 0.5rem;
+
+  button {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25) inset;
+
+    // glyphes macOS au survol du groupe
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+  }
+  &:hover button::before,
+  &:hover button::after {
+    opacity: 1;
+  }
+}
+
+.red {
+  background: #ff5f57;
+  &::before,
+  &::after {
+    width: 6px;
+    height: 1.2px;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  &::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+}
+
+.yellow {
+  background: #febc2e;
+  &::before {
+    width: 6px;
+    height: 1.2px;
+    transform: translate(-50%, -50%);
+  }
+  &::after {
+    display: none;
+  }
+}
+
+.green {
+  background: #28c840;
+  // deux triangles (agrandir)
+  &::before,
+  &::after {
+    width: 0;
+    height: 0;
+    background: none !important;
+    border: 2.5px solid transparent;
+  }
+  &::before {
+    transform: translate(-80%, -80%);
+    border-top-color: rgba(0, 0, 0, 0.55);
+    border-left-color: rgba(0, 0, 0, 0.55);
+  }
+  &::after {
+    transform: translate(-20%, -20%);
+    border-bottom-color: rgba(0, 0, 0, 0.55);
+    border-right-color: rgba(0, 0, 0, 0.55);
+  }
+}
+
+.backBtn {
+  position: absolute;
+  right: 0.85rem;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: inherit;
+  font-size: 12px;
+  color: var(--d-purple);
+  transition: color 0.2s;
+
+  kbd {
+    font: inherit;
+    font-size: 10px;
+    padding: 0 0.35rem;
+    border: 1px solid var(--d-line);
+    color: var(--d-comment);
+  }
+
+  @include hover {
+    color: var(--d-pink);
+  }
+}
+
+.winTitle {
+  font-size: 12px;
+  color: var(--d-comment);
+  letter-spacing: 0.01em;
+
+  @include below($bp-sm) {
+    display: none;
+  }
+}
+
+.vim {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  min-height: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+// ───────── tabline
+.tabline {
+  display: flex;
+  align-items: stretch;
+  height: 1.9rem;
+  background: var(--d-bg-alt);
+  font-size: 12px;
+}
+
+.tabActive,
+.tab,
+.tabRight {
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
+}
+
+.tabActive {
+  background: var(--d-bg);
+  color: var(--d-fg);
+  border-top: 2px solid var(--d-purple);
+}
+
+.tab {
+  color: var(--d-comment);
+}
+
+.tabFill {
+  flex: 1;
+}
+
+.tabRight {
+  font: inherit;
+  font-size: 12px;
+  color: var(--d-comment);
+  transition: color 0.2s;
+
+  b {
+    font-weight: 400;
+    color: var(--d-purple);
+  }
+  @include hover {
+    color: var(--d-fg);
+  }
+}
+
+// ───────── corps : NERDTree + buffer
+.body {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  min-height: 0;
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nerd {
+  padding: 0.9rem 1rem;
+  border-right: 1px solid var(--d-line);
+  background: var(--d-bg-alt);
+  overflow: auto;
+
+  @include below($bp-md) {
+    display: none;
+  }
+}
+
+.nerdHead {
+  margin-bottom: 0.6rem;
+  font-size: 11px;
+  color: var(--d-comment);
+}
+
+.buffer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 0.6rem 0 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--d-line) transparent;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  min-height: 1.75em;
+
+  &[data-cursorline] .gutter {
+    color: var(--d-yellow);
+  }
+}
+
+.gutter {
+  padding-right: 1.1rem;
+  text-align: right;
+  color: var(--d-line);
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.code {
+  min-width: 0;
+  padding-right: 2.5rem;
+  white-space: pre-wrap;
+}
+
+.tilde .gutter {
+  color: var(--d-comment);
+  text-align: left;
+  padding-left: 1rem;
+  opacity: 0.6;
+}
+
+.h1 {
+  color: var(--d-pink);
+  font-weight: 700;
+}
+
+.comment {
+  color: var(--d-comment);
+  font-style: italic;
+}
+
+// ───────── tableau des projets (effet olivierlarose.com)
+.thead,
+.row {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1.2fr) minmax(0, 1fr) 4rem;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.thead {
+  padding: 0 0.75rem 0.3rem;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--d-comment);
+  border-bottom: 1px solid var(--d-line);
+
+  span:last-child {
+    text-align: right;
+  }
+}
+
+.rowLine .code {
+  border-bottom: 1px solid var(--d-line);
+  padding-right: 0; // l'encre va jusqu'au bord, comme le filet
+}
+
+.row {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  font: inherit;
+  color: var(--d-fg);
+  position: relative;
+  // le bloc d'encre se glisse dessous, la ligne s'inverse (comme la liste d'olivierlarose.com)
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--d-fg);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s $ease-out;
+  }
+  > * {
+    position: relative;
+    z-index: 1;
+    transition:
+      color 0.25s,
+      transform 0.45s $ease-out;
+  }
+
+  &[data-active]::before,
+  &[data-open]::before {
+    transform: scaleY(1);
+  }
+  &[data-active] > *,
+  &[data-open] > * {
+    color: var(--d-bg);
+  }
+  &[data-active] .title,
+  &[data-open] .title {
+    transform: translateX(0.6rem);
+  }
+}
+
+.fold {
+  color: var(--d-purple);
+}
+
+.title {
+  font-family: $font-serif;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: var(--d-fg);
+}
+
+.type {
+  font-size: 12px;
+  color: var(--d-cyan);
+}
+
+.year {
+  text-align: right;
+  font-size: 12px;
+  color: var(--d-orange);
+}
+
+// ───────── pli déplié
+.bodyLine .code {
+  border-bottom: 1px solid var(--d-line);
+}
+
+.details {
+  overflow: hidden;
+  padding: 1.25rem 0.75rem 1.75rem 2.15rem;
+}
+
+.desc {
+  max-width: 46rem;
+  font-family: $font-serif;
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
+  line-height: 1.25;
+  color: var(--d-fg);
+}
+
+.link,
+.noLink {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 12px;
+}
+
+.link {
+  color: var(--d-green);
+  @include draw-underline(1px, 2px);
+}
+
+.noLink {
+  color: var(--d-comment);
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+
+  &[data-count='1'] {
+    grid-template-columns: minmax(0, 0.66fr);
+  }
+  &[data-count='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include below($bp-sm) {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--d-line);
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(-45deg, var(--d-bg-alt) 0 10px, transparent 10px 20px);
+  font-size: 11px;
+  color: var(--d-comment);
+}
+
+// ───────── statusline / ligne de commande
+.status {
+  display: flex;
+  align-items: stretch;
+  height: 1.7rem;
+  background: var(--d-bg-alt);
+  font-size: 12px;
+}
+
+.mode {
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  background: var(--d-purple);
+  color: var(--d-bg);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.branch,
+.file,
+.meta,
+.pos {
+  display: flex;
+  align-items: center;
+  padding: 0 0.8rem;
+}
+
+.branch {
+  color: var(--d-pink);
+}
+
+.file {
+  color: var(--d-fg);
+}
+
+.fill {
+  flex: 1;
+}
+
+.meta {
+  color: var(--d-comment);
+}
+
+.pos {
+  background: var(--d-line);
+  color: var(--d-fg);
+}
+
+.cmdline {
+  height: 1.8rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  font-size: 12.5px;
+}
+
+.message {
+  display: flex;
+  width: 100%;
+  color: var(--d-fg);
+}
+
+.hint {
+  margin-left: auto;
+  color: var(--d-comment);
+}
+
+.cmdInput {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: inherit;
+  color: var(--d-fg);
+  caret-color: var(--d-fg);
+}
+
+@include below($bp-sm) {
+  .thead,
+  .row {
+    grid-template-columns: 1.2rem minmax(0, 1fr) 3rem;
+  }
+  .thead span:nth-child(3),
+  .type {
+    display: none;
+  }
+  .meta,
+  .branch,
+  .hint {
+    display: none;
+  }
+  .line {
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+  }
+  .code {
+    padding-right: 1rem;
+  }
+  .title {
+    font-size: 1.2rem;
+  }
+  .tab {
+    display: none;
+  }
+}
+
+// ───────── deux écrans (Surface Duo…) : le panneau de navigation occupe l'écran de gauche
+@media (horizontal-viewport-segments: 2) {
+  .nerd {
+    display: block !important;
+    position: fixed;
+    top: 5rem;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    width: calc(env(viewport-segment-width 0 0) - 3rem);
+    z-index: 55;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+}
+@media (screen-spanning: single-fold-vertical) {
+  .nerd {
+    display: block !important;
+    position: fixed;
+    top: 5rem;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    width: calc(env(fold-left) - 3rem);
+    z-index: 55;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+}
+
+@media (horizontal-viewport-segments: 2) {
+  :global(html[data-hand='left']) .nerd {
+    left: calc(env(viewport-segment-left 1 0) + 1.5rem);
+    width: calc(env(viewport-segment-width 1 0) - 3rem);
+  }
+}
+
+.metaLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.4rem;
+  margin-top: 0.9rem;
+  font-size: 12px;
+
+  .link,
+  .noLink {
+    margin-top: 0;
+  }
+}
+
+.status {
+  color: var(--d-comment);
+  &[data-status='online'] {
+    color: var(--d-green);
+  }
+  &[data-status='soon'] {
+    color: var(--d-orange);
+  }
+  &[data-status='prototype'] {
+    color: var(--d-cyan);
+  }
+  &[data-status='research'] {
+    color: var(--d-purple);
+  }
+}
+
+.stackList {
+  color: var(--d-comment);
+}
+
+// captures d'écran : on montre l'écran entier (pas de recadrage)
+.shot:is(img) {
+  object-fit: cover;
+  object-position: top;
+}
+
+// remplissage « ~ » : prend la place restante, disparaît quand le contenu est long
+// les lignes ne se compriment jamais (sinon un aperçu déplié déborde sur les suivantes)
+.buffer > * {
+  flex-shrink: 0;
+}
+
+.tildes {
+  flex: 1 0 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+// ───────── onglets de buffers
+.tabActive,
+.tab {
+  font: inherit;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.tab {
+  @include hover {
+    color: var(--d-fg);
+  }
+}
+.tabName {
+  font: inherit;
+  color: inherit;
+}
+.tabClose {
+  font: inherit;
+  color: var(--d-comment);
+  padding: 0 0.15rem;
+  @include hover {
+    color: var(--d-red);
+  }
+}
+.tabline {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+// indice « open ↵ » sur la ligne survolée
+.year {
+  position: relative;
+}
+.openHint {
+  position: absolute;
+  right: calc(100% + 1rem);
+  top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity 0.25s;
+  .row[data-active] & {
+    opacity: 0.6;
+  }
+}
+.fold {
+  cursor: pointer;
+  padding: 0 0.3rem;
+  margin-left: -0.3rem;
+}
+
+// ligne de commande : toujours sur une seule ligne
+.cmdline {
+  overflow: hidden;
+}
+.message {
+  min-width: 0;
+  white-space: nowrap;
+}
+@include below($bp-sm) {
+  .message {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

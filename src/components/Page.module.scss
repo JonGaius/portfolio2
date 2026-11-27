@@ -1,0 +1,91 @@
+@use 'tokens' as *;
+
+.page {
+  position: relative;
+  isolation: isolate;
+
+  &[data-flipping] {
+    z-index: 3; // la feuille qui tourne passe par-dessus l'autre page
+  }
+}
+
+// écran de terminal : papier du thème, lignes de balayage, vignettage, lueur
+.terminal {
+  // palette du terminal (sombre : phosphore crème/ambre · clair : encre sur papier)
+  --t-fg: #ead7c3;
+  --t-soft: #cdb9a4;
+  --t-muted: #8f7b67;
+  --t-dim: #5f4f40;
+  --t-accent: #e9b77a;
+  --t-ok: #a8c08a;
+  --t-err: #e08a6e;
+  --t-on-accent: #121110;
+  --t-line: rgba(234, 215, 195, 0.12);
+  --t-panel: rgba(0, 0, 0, 0.22);
+  --t-glow: 0 0 9px rgba(234, 215, 195, 0.22);
+  --t-aberration: 0.6px 0 0 rgba(255, 90, 60, 0.28), -0.6px 0 0 rgba(80, 160, 255, 0.22);
+  --t-scan: rgba(0, 0, 0, 0.18);
+  --t-vignette: rgba(0, 0, 0, 0.55);
+
+  :global([data-theme='light']) & {
+    --t-fg: #1d1a17;
+    --t-soft: #3a332d;
+    --t-muted: #7a6a5b;
+    --t-dim: #a08f80;
+    --t-accent: #9a5418;
+    --t-ok: #4f6b33;
+    --t-err: #a8442a;
+    --t-on-accent: #f3e6d6;
+    --t-line: rgba(29, 26, 23, 0.16);
+    --t-panel: rgba(255, 250, 242, 0.35);
+    --t-glow: 0 0 6px rgba(154, 84, 24, 0.12);
+    --t-aberration: 0.5px 0 0 rgba(200, 60, 30, 0.18), -0.5px 0 0 rgba(40, 110, 200, 0.14);
+    --t-scan: rgba(60, 40, 20, 0.08);
+    --t-vignette: rgba(60, 40, 20, 0.28);
+    background-image: url('/img/bg-white.webp');
+  }
+
+  z-index: 2;
+  min-height: 100svh;
+  background: var(--bg) url('/img/bg-black.webp') 0 0 / 100vw 100vh no-repeat;
+  background-attachment: fixed;
+  color: var(--t-fg);
+
+  &::before,
+  &::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+  }
+  // scanlines
+  &::before {
+    background: repeating-linear-gradient(to bottom, var(--t-scan) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+  }
+  // vignettage + lueur centrale
+  &::after {
+    background:
+      radial-gradient(120% 90% at 50% 45%, rgba(255, 226, 190, 0.05), transparent 60%),
+      radial-gradient(140% 120% at 50% 50%, transparent 55%, var(--t-vignette));
+  }
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  // papier calé sur le fond fixe (la page est en haut de l'écran pendant le tournage)
+  background: var(--bg) url('/img/bg-black.webp') 0 0 / 100vw 100vh no-repeat;
+  :global([data-theme='light']) & {
+    background-image: url('/img/bg-white.webp');
+  }
+
+  .page[data-flipping] > & {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,63 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.fixed {
+  position: fixed;
+  left: 0;
+  right: 0;
+  // maquette : y≈1069 sur 1117
+  bottom: 2.4rem;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+
+  .contact {
+    position: relative;
+    pointer-events: auto;
+    max-width: 100%;
+  }
+
+  @include below($bp-sm) {
+    bottom: 1.25rem;
+    font-size: 12px;
+  }
+}
+
+.veil {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8.5rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  mask-image: linear-gradient(to top, #000 35%, transparent);
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
+  pointer-events: none;
+}
+
+// deux écrans : le contact se centre sur l'écran de droite
+@media (horizontal-viewport-segments: 2) {
+  .fixed {
+    left: env(viewport-segment-left 1 0);
+  }
+  .veil {
+    left: env(viewport-segment-left 1 0);
+  }
+}
+@media (screen-spanning: single-fold-vertical) {
+  .fixed,
+  .veil {
+    left: env(fold-right);
+  }
+}
+
+@media (horizontal-viewport-segments: 2) {
+  :global(html[data-hand='left']) .fixed,
+  :global(html[data-hand='left']) .veil {
+    left: 0;
+    right: auto;
+    width: env(viewport-segment-width 0 0);
+  }
+}

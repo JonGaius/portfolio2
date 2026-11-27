@@ -1,0 +1,176 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ai/ : reste dans le terminal (variables --t-* posées par la page terminal)
+.page {
+  min-height: 100svh;
+  padding-bottom: 9rem;
+}
+
+.keys {
+  margin-top: 1.25rem;
+  font-size: 11px;
+  color: var(--t-dim);
+}
+
+.pane {
+  min-width: 0;
+  scroll-margin-top: 2rem;
+}
+
+.index {
+  margin-top: 1.75rem;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--t-muted);
+}
+
+.title {
+  margin-top: 0.5rem;
+  font-family: $font-serif;
+  font-weight: 500;
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--t-fg);
+  text-shadow: none;
+}
+
+.hash {
+  font-family: $font-mono;
+  font-size: 0.5em;
+  vertical-align: 0.35em;
+  color: var(--t-accent);
+}
+
+.summary {
+  margin-top: 1.25rem;
+  max-width: 40rem;
+  font-family: $font-serif;
+  font-size: 1.3rem;
+  line-height: 1.45;
+  color: var(--t-soft);
+  text-shadow: none;
+}
+
+.example {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+  padding: 1rem 1.2rem;
+  border-left: 2px solid var(--t-accent);
+  background: var(--t-panel);
+  font-family: $font-serif;
+  font-size: 1.35rem;
+  color: var(--t-fg);
+  text-shadow: none;
+
+  small {
+    display: inline-block;
+    min-width: 2.6rem;
+    font-family: $font-mono;
+    font-size: 11px;
+    color: var(--t-dim);
+  }
+}
+
+.dy {
+  color: var(--t-accent);
+  font-style: italic;
+}
+
+.h2 {
+  margin: 2.5rem 0 0.9rem;
+  font-size: 12px;
+  color: var(--t-accent);
+}
+
+.steps {
+  list-style: none;
+  display: grid;
+  gap: 0.15rem;
+  max-width: 44rem;
+
+  li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed var(--t-line);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--t-soft);
+  }
+}
+
+.stepNum {
+  color: var(--t-dim);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  span {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--t-line);
+    font-size: 12px;
+    color: var(--t-fg);
+  }
+}
+
+// figures : tirages sur fond clair, comme des captures collées dans le terminal
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+
+  &[data-count='1'] {
+    grid-template-columns: minmax(0, 32rem);
+  }
+
+  @include below($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.figure {
+  border: 1px solid var(--t-line);
+  background: var(--t-panel);
+  text-shadow: none;
+
+  // une figure seule en fin de liste impaire prend toute la largeur
+  .figures[data-count='3'] &:first-child {
+    grid-column: 1 / -1;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 26rem;
+    object-fit: contain;
+    background: #f6f2ec;
+  }
+
+  figcaption {
+    padding: 0.55rem 0.75rem;
+    font-size: 11px;
+    color: var(--t-muted);
+
+    &::before {
+      content: '↳ ';
+      color: var(--t-dim);
+    }
+  }
+}
+
+.next {
+  margin-top: 3rem;
+}
+
+.nextBtn {
+  font: inherit;
+  font-size: 13px;
+  color: var(--t-accent);
+  @include draw-underline(1px, 2px);
+}

@@ -1,0 +1,321 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.page {
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+// tableau : papier froissé puis lissé (tuile SVG générée, qui suit le déplacement et le zoom)
+.board {
+  --paper: #f3ede2;
+  --ink: #1d1a17;
+  --ink-soft: #5d554c;
+  --frame: rgba(255, 255, 255, 0.55);
+  --frame-line: rgba(29, 26, 23, 0.14);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--paper);
+  background-repeat: repeat;
+  background-blend-mode: multiply;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  &[data-grabbing] {
+    cursor: grabbing;
+  }
+
+  &[data-dark] {
+    --paper: #34302a;
+    --ink: #ece6da;
+    --ink-soft: #a8a094;
+    --frame: rgba(255, 255, 255, 0.05);
+    --frame-line: rgba(236, 230, 218, 0.14);
+    background-blend-mode: overlay; // le relief du froissé reste visible sur le papier sombre
+  }
+}
+
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.node {
+  position: absolute;
+  z-index: 1; // au-dessus des zones
+  cursor: grab;
+  touch-action: none;
+
+  &[data-dragging] {
+    cursor: grabbing;
+    filter: drop-shadow(0 26px 30px rgba(0, 0, 0, 0.28));
+  }
+}
+
+// ───────── titre
+.titleInner {
+  color: var(--ink);
+
+  h1 {
+    font-family: $font-serif;
+    font-weight: 500;
+    font-size: 9rem;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+  p {
+    margin-top: 1.2rem;
+    max-width: 34rem;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+}
+
+.titleLogo {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+// ───────── frame (zone)
+.frame {
+  z-index: 0 !important; // une zone reste toujours au fond
+}
+
+.frameInner {
+  position: relative;
+  border-radius: 14px;
+  background: var(--frame);
+  border: 1.5px solid var(--frame-line);
+}
+
+.frameLabel {
+  position: absolute;
+  top: -2.4rem;
+  left: 0.2rem;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.frameDesc {
+  padding: 1.6rem 1.8rem;
+  max-width: 40rem;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+// ───────── post-it
+.stickyInner {
+  min-height: 190px;
+  padding: 1.4rem 1.3rem;
+  font-family: $font-serif;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: #2a2620;
+  white-space: pre-line;
+  overflow-wrap: anywhere; // l'email (ou un long mot) se coupe dans le post-it
+  hyphens: auto;
+  box-shadow:
+    0 14px 20px -10px rgba(0, 0, 0, 0.3),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+
+  &[data-color='yellow'] {
+    background: #fff1a6;
+  }
+  &[data-color='pink'] {
+    background: #ffc9d6;
+  }
+  &[data-color='blue'] {
+    background: #c5e3ff;
+  }
+  &[data-color='green'] {
+    background: #cdeec3;
+  }
+}
+
+// ───────── carte de dépôt
+.repoInner {
+  padding: 1.3rem 1.4rem 1.1rem;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: #1d1a17;
+  box-shadow:
+    0 16px 26px -14px rgba(0, 0, 0, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.repoIcon {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.repoName {
+  margin-top: 0.8rem;
+  font-size: 19px;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.repoNote {
+  margin-top: 0.4rem;
+  min-height: 2.6em;
+  font-size: 14px;
+  color: #6b6358;
+}
+
+.repoFoot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.15);
+  font-size: 13px;
+
+  span {
+    color: #8a8176;
+  }
+  a {
+    color: #1d1a17;
+    font-weight: 700;
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ───────── image (tirage scotché)
+.imageInner {
+  position: relative;
+  padding: 0.7rem 0.7rem 0;
+  background: #fff;
+  box-shadow:
+    0 18px 28px -14px rgba(0, 0, 0, 0.35),
+    0 1px 3px rgba(0, 0, 0, 0.12);
+
+  // bout de scotch
+  &::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 90px;
+    height: 26px;
+    translate: -50% 0;
+    rotate: -3deg;
+    background: rgba(255, 250, 225, 0.75);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  figcaption {
+    padding: 0.5rem 0.1rem 0.6rem;
+    font-size: 12px;
+    color: #7a7268;
+  }
+}
+
+// ───────── barre de zoom
+.zoombar {
+  position: absolute;
+  left: 50%;
+  bottom: 1.2rem;
+  translate: -50% 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border-radius: 10px;
+  background: var(--w-bar, #fff);
+  border: 1px solid var(--w-border, #e2ded6);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  color: var(--w-text);
+  cursor: default;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 7px;
+    color: inherit;
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+    @include hover {
+      background: rgba(127, 127, 127, 0.15);
+    }
+  }
+  span {
+    min-width: 3.4rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  i {
+    width: 1px;
+    height: 1.2rem;
+    margin: 0 0.2rem;
+    background: var(--w-border, #ddd);
+  }
+}
+
+.hint {
+  @include below($bp-sm) {
+    display: none;
+  }
+  position: absolute;
+  left: 1rem;
+  bottom: 1.5rem;
+  z-index: 10;
+  font-size: 11px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+// ───────── deux écrans (Surface Duo…) : le panneau de navigation occupe l'écran de gauche
+@media (horizontal-viewport-segments: 2) {
+  .zoombar {
+    position: fixed;
+    left: calc(env(viewport-segment-width 0 0) / 2);
+    top: 50%;
+    bottom: auto;
+    translate: -50% -50%;
+    z-index: 55;
+    scale: 1.25;
+  }
+}
+@media (screen-spanning: single-fold-vertical) {
+  .zoombar {
+    position: fixed;
+    left: calc(env(fold-left) / 2);
+    top: 50%;
+    bottom: auto;
+    translate: -50% -50%;
+    z-index: 55;
+    scale: 1.25;
+  }
+}
+
+@media (horizontal-viewport-segments: 2) {
+  :global(html[data-hand='left']) .zoombar {
+    left: calc(env(viewport-segment-left 1 0) + env(viewport-segment-width 1 0) / 2);
+  }
+}

@@ -1,0 +1,260 @@
+@use 'sass:map';
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// ───────── theme variables ─────────
+@each $name, $map in $themes {
+  [data-theme='#{$name}'] {
+    @each $key, $value in $map {
+      --#{$key}: #{$value};
+    }
+    color-scheme: $name;
+  }
+}
+
+// ───────── base ─────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100svh;
+  color: var(--fg);
+  font-family: $font-mono;
+  // JetBrains Mono : ligatures actives
+  font-variant-ligatures: contextual common-ligatures;
+  font-feature-settings: 'calt' 1, 'liga' 1;
+  font-size: 14px;
+  line-height: 1.36;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1px dashed var(--fg-muted);
+  outline-offset: 4px;
+}
+
+// ───────── lenis ─────────
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+// ───────── theme switch : révélation circulaire (View Transitions) ─────────
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+// ───────── scène des routes : pages superposées pendant la transition ─────────
+.stage {
+  position: relative;
+  z-index: 1; // au-dessus de la bande de survol (Curtain)
+  display: grid;
+  > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    // chaque page garde sa propre hauteur (sinon la home s'étire à la hauteur
+    // de la page qu'elle recouvre et son contenu centré saute)
+    align-self: start;
+  }
+}
+
+// ───────── tournage de page (lib/flip.ts) ─────────
+.flip-under,
+.flip-flap-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  pointer-events: none;
+  opacity: 0;
+}
+
+// le rabat porte son ombre sur la page restée à plat
+.flip-flap-wrap {
+  z-index: 8001;
+  filter: drop-shadow(0 0 22px rgba(0, 0, 0, 0.45));
+}
+
+// verso du papier, éclairé par le dégradé du pli (--shade)
+.flip-flap {
+  position: absolute;
+  inset: 0;
+  background: var(--shade, none), url('/img/bg-black.webp') center / cover no-repeat, var(--bg);
+  [data-theme='light'] & {
+    background: var(--shade, none), url('/img/bg-white.webp') center / cover no-repeat, var(--bg);
+  }
+}
+
+// ───────── verrou d'interactions (lib/lock.ts) : pas de survol pendant entrées / sorties
+html[data-locked] body {
+  pointer-events: none;
+}
+
+// ───────── utilitaires ─────────
+// caret de l'écriture en flux : largeur nulle dans le flux (le bloc visible est
+// en absolu) → le déplacer de mot en mot ne décale jamais le texte
+.stream-caret {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  vertical-align: -0.15em;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.2em;
+    top: 0;
+    width: 0.55em;
+    height: 1.05em;
+    background: currentColor;
+    opacity: 0.8;
+  }
+
+  &.is-done::after {
+    animation: blink 1.05s steps(1) infinite;
+  }
+}
+
+.caret {
+  display: inline-block;
+  animation: blink 1.05s steps(1) infinite;
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes underline-redraw {
+  0% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  45% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  55% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+// ───────── custom cursor : on masque le natif (souris uniquement) ─────────
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+// ───────── appareils à deux écrans (Surface Duo…) : la charnière ne coupe jamais le contenu
+// — tout le contenu passe sur l'écran de droite, le fond et la ligne de shell restent à gauche.
+@mixin on-dual-screen {
+  @media (horizontal-viewport-segments: 2) {
+    @content;
+  }
+  @media (screen-spanning: single-fold-vertical) {
+    @content;
+  }
+}
+
+@include on-dual-screen {
+  :root {
+    --seg-start: env(viewport-segment-left 1 0, env(fold-right, 50vw));
+  }
+  .stage > main {
+    margin-left: var(--seg-start);
+    width: calc(100vw - var(--seg-start));
+    max-width: calc(100vw - var(--seg-start));
+  }
+  // fenêtres (terminal, jvim, jigma, jiro) : centrées dans l'écran de droite
+  .stage > main > * {
+    max-width: 100%;
+  }
+}
+
+// ───────── accessibilité (components/A11yMenu)
+// texte agrandi : tout ce qui est en rem suit, et la taille de base du corps aussi
+html[data-text='large'] {
+  font-size: 118%;
+  body {
+    font-size: 16.5px;
+  }
+}
+
+// mouvements réduits : les animations CSS s'arrêtent (GSAP lit aussi ce réglage)
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+// gaucher sur deux écrans : le contenu passe à GAUCHE, les commandes à droite
+@media (horizontal-viewport-segments: 2) {
+  html[data-hand='left'] .stage > main {
+    margin-left: 0;
+    width: env(viewport-segment-width 0 0);
+    max-width: env(viewport-segment-width 0 0);
+  }
+}

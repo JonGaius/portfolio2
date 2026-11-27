@@ -1,0 +1,42 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.prompt {
+  position: fixed;
+  left: 2rem;
+  bottom: 1.6rem;
+  z-index: 45; // au-dessus du voile flou du contact (40)
+  font-size: 11px;
+  color: var(--fg-muted);
+  pointer-events: none;
+  white-space: pre;
+  transition: opacity 0.3s;
+
+  // dans le terminal, c'est la session plein écran qui prend le relais
+  :global(html[data-terminal]) & {
+    opacity: 0;
+  }
+
+  @include below($bp-md) {
+    display: none;
+  }
+}
+
+.host {
+  color: var(--fg-dim);
+}
+
+.dim {
+  color: var(--fg-dim);
+}
+
+.caret {
+  margin-left: 1px;
+  color: var(--fg-muted);
+}
+
+// gaucher : la ligne de shell passe à droite (le bouton d'accessibilité prend le coin gauche)
+:global(html[data-hand='left']) .prompt {
+  left: auto;
+  right: 2rem;
+}

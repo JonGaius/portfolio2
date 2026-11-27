@@ -1,0 +1,69 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.paper {
+  position: absolute;
+  inset: -2%;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.6s $ease-out;
+  animation: drift 40s ease-in-out infinite alternate;
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.dark {
+  background-image: url('/img/bg-black.webp');
+  opacity: 1;
+  :global([data-theme='light']) & {
+    opacity: 0;
+  }
+}
+
+.light {
+  background-image: url('/img/bg-white.webp');
+  opacity: 0;
+  :global([data-theme='light']) & {
+    opacity: 1;
+  }
+}
+
+.lamp {
+  --x: 50;
+  --y: 45;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    38vmax 38vmax at calc(var(--x) * 1%) calc(var(--y) * 1%),
+    var(--light),
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.04) translate3d(-0.8%, 0.6%, 0);
+  }
+}

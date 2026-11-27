@@ -1,0 +1,98 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 10000; // au-dessus de la view-transition du thème
+  pointer-events: none;
+  color: var(--fg);
+  transition: opacity 0.3s $ease-out;
+
+  :global(html[data-band='on']) & {
+    color: var(--band-fg);
+  }
+
+  // sur du texte : tout le curseur passe en « différence » → la loupe inverse ce qu'elle recouvre
+  // couleur papier (et non blanc) : la différence reste dans la palette chaude
+  // (disque quasi noir sur papier clair, crème sur papier sombre)
+  &[data-mode='text'] {
+    mix-blend-mode: difference;
+    color: #ead7c3;
+  }
+
+  &[data-visible='false'] {
+    opacity: 0;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    display: none;
+  }
+}
+
+// chaque pièce est positionnée par GSAP (x / y) depuis le coin haut-gauche de l'écran
+.dot,
+.brace {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+// ───────── point (repos) / loupe (texte)
+.dot {
+  width: 0;
+  height: 0;
+}
+
+.dotInner {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  transition:
+    width 0.45s $ease-out,
+    height 0.45s $ease-out,
+    left 0.45s $ease-out,
+    top 0.45s $ease-out,
+    border-radius 0.3s $ease-out,
+    opacity 0.25s $ease-out,
+    transform 0.2s $ease-out;
+
+  // loupe d'encre : disque dont la taille suit le texte survolé (--lens)
+  .cursor[data-mode='text'] & {
+    left: calc(var(--lens, 48px) / -2);
+    top: calc(var(--lens, 48px) / -2);
+    width: var(--lens, 48px);
+    height: var(--lens, 48px);
+    border-radius: 50%;
+  }
+
+  // sur un lien, le point s'efface : ce sont les accolades qui parlent
+  .cursor[data-mode='hover'] & {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  .cursor[data-down] & {
+    transform: scale(0.6);
+  }
+}
+
+// ───────── accolades { } (centrage xPercent/yPercent et miroir posés par GSAP)
+.brace {
+  overflow: visible;
+  opacity: 0.55;
+  transition: opacity 0.35s $ease-out;
+
+  // sur du texte : les accolades s'effacent, la loupe parle seule
+  .cursor[data-mode='text'] & {
+    opacity: 0;
+  }
+
+  .cursor[data-mode='hover'] & {
+    opacity: 1;
+  }
+}

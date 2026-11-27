@@ -1,0 +1,49 @@
+@use 'tokens' as *;
+
+/// petit écran — et aussi les appareils à deux écrans (Surface Duo…) :
+/// le contenu n'y occupe qu'un écran (~540 px), il prend donc la mise en page compacte
+@mixin below($bp) {
+  @media (max-width: $bp), (horizontal-viewport-segments: 2), (screen-spanning: single-fold-vertical) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+/// lien souligné qui se redessine de gauche à droite au survol
+@mixin draw-underline($thickness: 1px, $offset: 2px) {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -$offset;
+    height: $thickness;
+    background: currentColor;
+    transform-origin: right;
+    transition: transform 0.6s $ease-out;
+  }
+  @include hover {
+    &::after {
+      animation: underline-redraw 0.7s $ease-out;
+    }
+  }
+}
+
+@mixin column($w: $col) {
+  width: min(#{$w}, 100% - #{$gutter * 2});
+  margin-inline: auto;
+}
