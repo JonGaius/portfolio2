@@ -24,3 +24,16 @@ export const INTRO = {
   promptCharTime: 0.06, // s / caractère
   logoStart: 0.75, // le logo commence une fois la commande tapée
 }
+
+/**
+ * Navigue en passant par l'orchestrateur de liens (sortie animée → transition → entrée),
+ * exactement comme un clic sur un <a> : utile depuis le clavier ou une commande tapée.
+ */
+export function go(to: string) {
+  const a = document.createElement('a')
+  a.href = to
+  a.hidden = true
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+}

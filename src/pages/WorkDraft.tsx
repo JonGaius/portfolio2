@@ -8,16 +8,8 @@ import { Logo } from '../components/Logo'
 import { useEnterLock } from '../lib/lock'
 import { draftProjects, repos, stickies } from '../data/draft'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
+import { go } from '../lib/nav'
 import s from './WorkDraft.module.scss'
-
-function go(to: string) {
-  const a = document.createElement('a')
-  a.href = to
-  a.hidden = true
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-}
 
 // ───────── fond : papier froissé puis lissé (bruit fractal + éclairage rasant, en tuile SVG)
 const paperTile = (dark: boolean) => {

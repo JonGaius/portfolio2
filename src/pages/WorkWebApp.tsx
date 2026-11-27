@@ -8,19 +8,10 @@ import { useEnterLock } from '../lib/lock'
 import { useTheme } from '../lib/theme'
 import { webApps } from '../data/webApps'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
+import { go } from '../lib/nav'
 import s from './WorkWebApp.module.scss'
 
 const FILE = 'web-app/projects.md'
-
-/** navigue en passant par l'orchestrateur de liens (sortie → transition → entrée) */
-function go(to: string) {
-  const a = document.createElement('a')
-  a.href = to
-  a.hidden = true
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-}
 
 /**
  * ~/my-works/web-app — on a ouvert vim.

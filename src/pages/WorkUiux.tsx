@@ -22,17 +22,8 @@ import { useEnterLock } from '../lib/lock'
 import { useTheme } from '../lib/theme'
 import { uiuxProjects } from '../data/uiux'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
+import { go } from '../lib/nav'
 import s from './WorkUiux.module.scss'
-
-/** navigue en passant par l'orchestrateur de liens */
-function go(to: string) {
-  const a = document.createElement('a')
-  a.href = to
-  a.hidden = true
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-}
 
 // ───────── calques : chaque élément de la toile s'enregistre (position, rotation, taille)
 type Layer = { id: string; name: string; x: MotionValue<number>; y: MotionValue<number>; rotate: MotionValue<number>; el: HTMLElement | null }

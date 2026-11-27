@@ -6,7 +6,7 @@ import { useEnterLock } from '../lib/lock'
 import { categories, type WorkCategory } from '../data/works'
 import { papers } from '../data/papers'
 import { collapseToPoint, IDENTITY_ROUTES, isTerminal } from '../lib/terminal'
-import { navState } from '../lib/nav'
+import { navState, go } from '../lib/nav'
 import { logoAscii, logoFullAscii } from '../lib/ascii'
 import { prefersReducedMotion } from '../lib/gsap'
 import s from './Works.module.scss'
@@ -19,16 +19,6 @@ const focusField = (el: HTMLInputElement | null) => {
   if (!isTouch()) el?.focus({ preventScroll: true })
 }
 const loadedAt = Date.now()
-
-/** navigue en passant par l'orchestrateur de liens (sortie → transition → entrée) */
-function go(to: string) {
-  const a = document.createElement('a')
-  a.href = to
-  a.style.display = 'none'
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-}
 
 const findDir = (arg = '') => {
   const name = arg.replace(/^\.?\/?(my-works\/)?/, '').replace(/\/$/, '').toLowerCase()
