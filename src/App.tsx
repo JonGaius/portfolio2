@@ -8,6 +8,7 @@ import { trackRoute } from './lib/nav'
 import { Background } from './components/Background'
 import { ThemeToggle } from './components/ThemeToggle'
 import { BackHome } from './components/BackHome'
+import { TopScrim } from './components/TopScrim'
 import { Prompt } from './components/Prompt'
 import { Cursor } from './components/Cursor'
 import { A11yMenu } from './components/A11yMenu'
@@ -52,6 +53,8 @@ function Shell() {
         <AnimatePresence>
           {location.pathname !== '/' && !isTerminalRoute(location.pathname) && <BackHome key="back" />}
         </AnimatePresence>
+        {/* voile sous le bouton retour quand le texte défile dessous */}
+        {location.pathname !== '/' && !isTerminalRoute(location.pathname) && !FULLSCREEN.includes(location.pathname) && <TopScrim />}
         <AnimatePresence>{location.pathname !== '/' && !FULLSCREEN.includes(location.pathname) && <FixedContact key="contact" />}</AnimatePresence>
 
         {/* pas de mode="wait" : l'ancienne et la nouvelle page coexistent (superposées)

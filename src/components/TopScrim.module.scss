@@ -1,0 +1,36 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// voile sous le bouton retour (z 40) et le sélecteur de thème (z 50), au-dessus des pages
+.scrim {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 35;
+  height: calc(7.5rem + env(safe-area-inset-top));
+  pointer-events: none;
+  // la couleur du fond, opaque derrière les commandes puis qui s'efface : le texte « disparaît » dessous
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 98%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 94%, transparent) 50%,
+    color-mix(in srgb, var(--bg) 60%, transparent) 75%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.35s $ease-out;
+  display: none;
+
+  // seulement quand le bouton retour est en haut (sinon il est au milieu, dans la marge)
+  @media (max-width: 1320px) {
+    display: block;
+  }
+  @media (horizontal-viewport-segments: 2), (screen-spanning: single-fold-vertical) {
+    display: none;
+  }
+
+  &[data-on='true'] {
+    opacity: 1;
+  }
+}
