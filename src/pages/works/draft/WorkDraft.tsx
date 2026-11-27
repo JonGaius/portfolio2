@@ -164,7 +164,7 @@ export default function WorkDraft() {
       gsap.to(v, { ...end, duration: 1.4, ease: 'expo.out', delay: 0.4, onUpdate: apply })
     }, win)
     return () => ctx.revert()
-  }, [apply])
+  }, [apply, win])
 
   // déplacement du tableau (glisser le fond) + zoom molette / pincement
   useEffect(() => {

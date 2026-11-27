@@ -71,7 +71,7 @@ export default function WorkWebApp() {
       gsap.from(lines, { autoAlpha: 0, duration: 0.01, stagger: 0.022, delay: 0.45 })
     })
     return () => ctx.revert()
-  }, [])
+  }, [win])
 
   // ligne de commande `:`
   const runCmd = (raw: string) => {
