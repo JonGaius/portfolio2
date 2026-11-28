@@ -8,6 +8,43 @@ export type DraftProject = {
 
 export const draftProjects: DraftProject[] = [
   {
+    slug: 'jmd-editor',
+    title: 'jmd editor',
+    description: 'An open-source Markdown editor that works like Word.',
+    images: [
+      {
+        src: '/img/draft/jmd-editor/b01.jpg',
+        label: 'the page view',
+        ratio: 1.5111,
+      },
+      {
+        src: '/img/draft/jmd-editor/b02.jpg',
+        label: 'dark theme · Insert tab',
+        ratio: 1.5111,
+      },
+      {
+        src: '/img/draft/jmd-editor/b03.jpg',
+        label: 'cropping an image',
+        ratio: 1.5111,
+      },
+      {
+        src: '/img/draft/jmd-editor/b04.jpg',
+        label: 'export: PDF, Word, LaTeX',
+        ratio: 1.5111,
+      },
+      {
+        src: '/img/draft/jmd-editor/b05.jpg',
+        label: 'settings',
+        ratio: 1.5111,
+      },
+      {
+        src: '/img/draft/jmd-editor/b06.jpg',
+        label: 'start screen',
+        ratio: 1.5111,
+      },
+    ],
+  },
+  {
     slug: 'fashion-poster',
     title: 'City Fashion Week — posters',
     description: 'A poster series for a fashion event.',
@@ -122,6 +159,12 @@ export const draftProjects: DraftProject[] = [
 export type Repo = { name: string; lang: string; note: string; url: string }
 const gh = (name: string) => `https://github.com/JonGaius/${name}`
 export const repos: Repo[] = [
+  {
+    name: 'jmd-editor',
+    lang: 'Electron · React · Tiptap',
+    note: 'A Markdown editor that feels like Word — pages, a ribbon, floating images, equations, PDF/Word/LaTeX export. Files stay plain .md.',
+    url: gh('jmd-editor'),
+  },
   {
     name: 'rtc-ai-bench',
     lang: 'Electron · WebRTC · ONNX',
