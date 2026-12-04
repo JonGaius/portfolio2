@@ -146,6 +146,27 @@ $t-err: var(--t-err);
   gap: 0.5rem 1.25rem;
 }
 
+// a folder put forward (paragraph/): a small label after its name
+.featured {
+  margin-left: 0.6rem;
+  padding: 0.05rem 0.4rem;
+  vertical-align: middle;
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  animation: featured 2.4s ease-in-out infinite;
+  @include reduced-motion {
+    animation: none;
+  }
+}
+@keyframes featured {
+  50% {
+    opacity: 0.45;
+  }
+}
+
 .dirLink {
   position: relative;
   font: inherit;

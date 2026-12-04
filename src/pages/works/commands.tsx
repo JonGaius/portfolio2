@@ -41,7 +41,13 @@ export function execute(line: string, api: ShellApi): void {
     case 'll':
       return print(ls(cmd === 'll' || /-\w*l/.test(arg), api.runTyped))
 
-    // the three apps
+    // the apps
+    case 'paragraph':
+    case 'parag': {
+      if (arg && !/paragraph|playground/.test(arg)) return print(<span className={s.err}>{cmd}: try `paragraph ./paragraph` 🙂</span>)
+      print(<span className={s.dimText}>paragraph — opening the playground…</span>)
+      return api.open('/my-works/paragraph', 380)
+    }
     case 'jiro':
     case 'miro': {
       if (!/draft/.test(arg)) return print(<span className={s.err}>{cmd}: try `jiro ./draft` 🙂</span>)
@@ -78,7 +84,7 @@ export function execute(line: string, api: ShellApi): void {
     }
     case 'cat': {
       if (!arg) return print(<span className={s.err}>cat: missing file operand</span>)
-      if (/^readme(\.md)?$/i.test(arg)) return print(<span>{'# my-works\nfour folders, four moods. `ls` to see them.'}</span>, s.pre)
+      if (/^readme(\.md)?$/i.test(arg)) return print(<span>{'# my-works\nfive folders, five moods. `ls` to see them.'}</span>, s.pre)
       const c = findDir(arg.replace(/\/?readme(\.md)?$/i, ''))
       if (!c) return print(<span className={s.err}>cat: {arg}: No such file or directory</span>)
       return print(

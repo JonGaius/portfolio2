@@ -1,0 +1,436 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.page {
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+// paper and brown ink, like the logo of Paragraph; a warm night in the dark theme
+.app {
+  --paper: #f7f2e8;
+  --paper-2: #efe7d8;
+  --ink: #2a1f16;
+  --ink-soft: #6b5a4a;
+  --ink-dim: #a39482;
+  --brand: #4a3220;
+  --line: rgba(74, 50, 32, 0.14);
+  --accent: #b5562b;
+  --ok: #3f7d3a;
+  --on-ok: #fff;
+  --err: #b23a2a;
+  --c-keyword: #8a3b12;
+  --c-type: #6b4fa0;
+  --c-library: #1f6f78;
+  --c-text: #4f7a28;
+  --c-number: #b5562b;
+  --c-comment: #a39482;
+  --c-literal: #a0522d;
+  --c-call: #2a5d9f;
+  :global([data-theme='dark']) & {
+    --paper: #1b1815;
+    --paper-2: #23201c;
+    --ink: #ece2d3;
+    --ink-soft: #b5a690;
+    --ink-dim: #7a6c5c;
+    --brand: #ead7c3;
+    --line: rgba(234, 215, 195, 0.12);
+    --accent: #e58a55;
+    --ok: #8cc47e;
+    --on-ok: #14210f;
+    --err: #ef7d6b;
+    --c-keyword: #f0a46b;
+    --c-type: #c3a6f0;
+    --c-library: #7cc8cf;
+    --c-text: #a9d47c;
+    --c-number: #f0a46b;
+    --c-comment: #7a6c5c;
+    --c-literal: #e7b07e;
+    --c-call: #8db7f0;
+  }
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(16rem, 21rem) 1fr;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: $font-mono;
+  font-size: 13px;
+
+  @include below($bp-md) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    overflow-y: auto;
+  }
+}
+
+// ───────── the left column: what Paragraph is, and the examples
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.5rem 1.4rem 1.2rem;
+  border-right: 1px solid var(--line);
+  background: var(--paper-2);
+  overflow-y: auto;
+
+  @include below($bp-md) {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
+}
+
+.brand img {
+  display: block;
+  width: min(15rem, 100%);
+  height: auto;
+}
+.logoDark {
+  display: none !important;
+}
+:global([data-theme='dark']) {
+  .logoLight {
+    display: none !important;
+  }
+  .logoDark {
+    display: block !important;
+  }
+}
+
+.tagline {
+  margin-top: 0.6rem;
+  font-family: $font-serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--brand);
+}
+
+.about {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.facts {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 11.5px;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  dt {
+    color: var(--ink-dim);
+    white-space: nowrap;
+  }
+  dd {
+    text-align: right;
+  }
+}
+
+.repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  background: var(--brand);
+  color: var(--paper);
+  font-size: 12px;
+  text-decoration: none;
+  transition: transform 0.2s $ease-out;
+
+  svg {
+    width: 1.15em;
+    height: 1.15em;
+  }
+  @include hover {
+    transform: translateY(-1px);
+  }
+}
+
+.sideTitle {
+  margin-top: 0.3rem;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.examples {
+  display: grid;
+  gap: 0.15rem;
+  margin: -0.4rem -0.6rem 0;
+  list-style: none;
+
+  button {
+    display: grid;
+    gap: 0.1rem;
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    transition: background 0.15s;
+
+    @include hover {
+      background: var(--line);
+    }
+    &[data-selected] {
+      background: var(--brand);
+      color: var(--paper);
+      .exNote {
+        color: inherit;
+        opacity: 0.75;
+      }
+    }
+  }
+}
+.exTitle {
+  font-size: 12.5px;
+}
+.exNote {
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+
+// ───────── the right column: the editor, then the output
+.main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) minmax(9rem, 38%);
+  min-width: 0;
+  min-height: 0;
+
+  @include below($bp-md) {
+    grid-template-rows: auto minmax(22rem, 60svh) minmax(12rem, auto);
+  }
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.6rem 0 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  margin-bottom: -1px;
+  border-bottom: 1px solid var(--paper);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-dim);
+  &[data-edited] {
+    background: var(--accent);
+  }
+}
+.reset {
+  font: inherit;
+  font-size: 11px;
+  color: var(--ink-dim);
+  @include hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+}
+.grow {
+  flex: 1;
+}
+.run {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: var(--ok);
+  color: var(--on-ok);
+  font: inherit;
+  font-size: 12px;
+
+  kbd {
+    font: inherit;
+    font-size: 10px;
+    opacity: 0.75;
+  }
+  @include hover {
+    filter: brightness(1.08);
+  }
+}
+
+// the textarea sits on the coloured copy: same font, size, padding and line height
+.editor {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 0;
+  overflow: hidden;
+  --pad: 0.9rem;
+  --lh: 1.65;
+}
+.gutter {
+  overflow: hidden;
+  padding: var(--pad) 0.6rem var(--pad) 0.9rem;
+  border-right: 1px solid var(--line);
+  color: var(--ink-dim);
+  text-align: right;
+  user-select: none;
+  line-height: var(--lh);
+
+  span {
+    display: block;
+  }
+}
+.code {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+.shown,
+.field {
+  margin: 0;
+  padding: var(--pad) 1rem;
+  font-family: $font-mono;
+  font-size: 13px;
+  line-height: var(--lh);
+  tab-size: 2;
+  white-space: pre;
+  font-variant-ligatures: none;
+}
+.shown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-width: 100%;
+  pointer-events: none;
+  color: var(--ink);
+}
+.field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--accent);
+  overflow: auto;
+
+  &::selection {
+    background: rgba(181, 86, 43, 0.22);
+    color: transparent;
+  }
+}
+.keyword {
+  color: var(--c-keyword);
+  font-weight: 600;
+}
+.type {
+  color: var(--c-type);
+}
+.library {
+  color: var(--c-library);
+}
+.text {
+  color: var(--c-text);
+}
+.brace {
+  color: var(--c-keyword);
+}
+.number {
+  color: var(--c-number);
+}
+.comment {
+  color: var(--c-comment);
+  font-style: italic;
+}
+.literal {
+  color: var(--c-literal);
+}
+.call {
+  color: var(--c-call);
+}
+.operator {
+  color: var(--ink-soft);
+}
+
+.console {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.consoleBar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.4rem 0.8rem 0.4rem 1rem;
+  font-size: 11px;
+  color: var(--ink-dim);
+  text-transform: lowercase;
+
+  button {
+    display: grid;
+    place-items: center;
+    color: var(--ink-dim);
+    @include hover {
+      color: var(--ink);
+    }
+  }
+}
+.status {
+  &[data-state='ok'] {
+    color: var(--ok);
+  }
+  &[data-state='error'] {
+    color: var(--err);
+  }
+  &[data-state='running'] {
+    color: var(--accent);
+  }
+}
+.output {
+  margin: 0;
+  padding: 0.2rem 1rem 0.9rem;
+  overflow: auto;
+  font-family: $font-mono;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.out {
+  color: var(--ink);
+}
+.err {
+  color: var(--err);
+}
+.note {
+  color: var(--accent);
+  font-style: italic;
+}

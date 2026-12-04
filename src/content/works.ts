@@ -11,9 +11,21 @@ export type WorkCategory = {
   tags: string[]
   /** projets du dossier (affichés dans l'arbre) — TODO(jonathan) : à remplir */
   projects?: { slug: string; name: string }[]
+  /** mis en avant dans le terminal (premier, avec une étiquette) */
+  featured?: string
 }
 
 export const categories: WorkCategory[] = [
+  {
+    slug: 'paragraph',
+    dir: 'paragraph/',
+    title: 'Paragraph — my programming language',
+    readme:
+      'A programming language that reads like a text, built from scratch: a compiler to x86-64 assembly, a runtime in C, and a second compiler written in Paragraph that compiles itself. Try it in the playground.',
+    tags: ['compiler', 'x86-64', 'self-hosting', 'language design'],
+    projects: [{ slug: 'playground', name: 'playground' }],
+    featured: 'new · try it',
+  },
   {
     slug: 'ai',
     dir: 'ai/',

@@ -16,5 +16,5 @@
     "import/no-unassigned-import": "off",
     "unicorn/consistent-function-scoping": "off"
   },
-  "ignorePatterns": ["dist"]
+  "ignorePatterns": ["dist", "src/features/paragraph/compiler"]
 }
