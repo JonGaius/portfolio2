@@ -1,0 +1,401 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+.page {
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+// the colours of the smolbrain logo: ink, and a pink for the pixels of the brain
+.app {
+  --paper: #fbfbf9;
+  --paper-2: #f2f1ed;
+  --ink: #16161a;
+  --ink-soft: #55555e;
+  --ink-dim: #9a9aa3;
+  --brand: #16161a;
+  --pink: #e4577a;
+  --line: rgba(22, 22, 26, 0.12);
+  --ok: #3f7d3a;
+  --c-keyword: #b8325a;
+  --c-library: #1f6f78;
+  --c-text: #4f7a28;
+  --c-number: #b5562b;
+  --c-comment: #9a9aa3;
+  --c-call: #2a5d9f;
+  :global([data-theme='dark']) & {
+    --paper: #16161a;
+    --paper-2: #1d1d22;
+    --ink: #f6f5f2;
+    --ink-soft: #b9b9c0;
+    --ink-dim: #74747d;
+    --brand: #f6f5f2;
+    --line: rgba(246, 245, 242, 0.11);
+    --ok: #8cc47e;
+    --c-keyword: #f08aa5;
+    --c-library: #7cc8cf;
+    --c-text: #a9d47c;
+    --c-number: #f0a46b;
+    --c-comment: #74747d;
+    --c-call: #8db7f0;
+  }
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) 1fr;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: $font-mono;
+  font-size: 13px;
+
+  @include below($bp-md) {
+    // minmax(0, …): the code doesn't wrap, and must scroll instead of widening the page
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+// ───────── the left column: what smolbrain is, links, and the runs
+.side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  padding: 1.5rem 1.4rem 1.2rem;
+  border-right: 1px solid var(--line);
+  background: var(--paper-2);
+  overflow-y: auto;
+
+  @include below($bp-md) {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
+}
+
+.brand img {
+  display: block;
+  width: min(14rem, 100%);
+  height: auto;
+}
+.logoDark {
+  display: none !important;
+}
+:global([data-theme='dark']) {
+  .logoLight {
+    display: none !important;
+  }
+  .logoDark {
+    display: block !important;
+  }
+}
+
+.tagline {
+  margin-top: 0.7rem;
+  font-family: $font-serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--brand);
+}
+
+.install {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--ink);
+  text-align: left;
+
+  .prompt {
+    color: var(--pink);
+  }
+  .copyIcon {
+    margin-left: auto;
+    color: var(--ink-dim);
+  }
+  @include hover {
+    border-color: var(--pink);
+    .copyIcon {
+      color: var(--pink);
+    }
+  }
+}
+
+.about {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.facts {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 11.5px;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  dt {
+    color: var(--ink-dim);
+    white-space: nowrap;
+  }
+  dd {
+    text-align: right;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    font-size: 12px;
+    text-decoration: none;
+    transition: transform 0.2s $ease-out;
+
+    svg {
+      width: 1.1em;
+      height: 1.1em;
+    }
+    @include hover {
+      transform: translateY(-1px);
+    }
+  }
+  .primary {
+    border-color: var(--pink);
+    background: var(--pink);
+    color: #fff;
+  }
+}
+
+.sideTitle {
+  margin-top: 0.3rem;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.demos {
+  display: grid;
+  gap: 0.15rem;
+  margin: -0.4rem -0.6rem 0;
+  list-style: none;
+
+  button {
+    display: grid;
+    gap: 0.1rem;
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    transition: background 0.15s;
+
+    @include hover {
+      background: var(--line);
+    }
+    &[data-selected] {
+      background: var(--brand);
+      color: var(--paper);
+      .demoNote,
+      .chapter {
+        color: inherit;
+        opacity: 0.75;
+      }
+    }
+  }
+}
+.demoTitle {
+  font-size: 12.5px;
+}
+.chapter {
+  margin-left: 0.3rem;
+  font-size: 10.5px;
+  color: var(--pink);
+}
+.demoNote {
+  font-size: 11px;
+  color: var(--ink-dim);
+}
+
+// ───────── the right column: the program, then what it printed
+.main {
+  display: grid;
+  grid-template-rows: auto minmax(0, auto) minmax(12rem, 1fr);
+  min-width: 0;
+  min-height: 0;
+
+  @include below($bp-md) {
+    grid-template-rows: auto auto minmax(22rem, auto);
+  }
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.6rem 0 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  margin-bottom: -1px;
+  border-bottom: 1px solid var(--paper);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--pink); // square: the pixels of the logo
+}
+.grow {
+  flex: 1;
+}
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: var(--brand);
+  color: var(--paper);
+  font: inherit;
+  font-size: 12px;
+  @include hover {
+    background: var(--pink);
+    color: #fff;
+  }
+}
+
+.code {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  max-height: 42svh;
+  overflow: auto;
+  line-height: 1.65;
+}
+.gutter {
+  padding: 0.9rem 0.6rem 0.9rem 0.9rem;
+  border-right: 1px solid var(--line);
+  color: var(--ink-dim);
+  text-align: right;
+  user-select: none;
+
+  span {
+    display: block;
+  }
+}
+.source {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  font-family: $font-mono;
+  font-size: 13px;
+  white-space: pre;
+  font-variant-ligatures: none;
+}
+.keyword {
+  color: var(--c-keyword);
+  font-weight: 600;
+}
+.library {
+  color: var(--c-library);
+}
+.text {
+  color: var(--c-text);
+}
+.number {
+  color: var(--c-number);
+}
+.comment {
+  color: var(--c-comment);
+  font-style: italic;
+}
+.call {
+  color: var(--c-call);
+}
+
+.console {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.consoleBar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.45rem 1rem;
+  font-size: 11px;
+  color: var(--ink-dim);
+  text-transform: lowercase;
+}
+.status {
+  &[data-state='ok'] {
+    color: var(--ok);
+  }
+  &[data-state='running'] {
+    color: var(--pink);
+  }
+}
+.output {
+  margin: 0;
+  padding: 0.2rem 1rem 0.9rem;
+  overflow: auto;
+  font-family: $font-mono;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  .prompt {
+    color: var(--pink);
+  }
+}
+.dim {
+  color: var(--ink-dim);
+}
+// the dream: one picture at a time, in place; no wrapping, or the digit breaks
+.picture {
+  display: inline-block;
+  white-space: pre;
+  line-height: 1.1;
+  font-size: 15px;
+}
+.frameLabel {
+  color: var(--pink);
+}

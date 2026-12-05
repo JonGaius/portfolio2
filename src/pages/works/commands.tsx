@@ -42,6 +42,15 @@ export function execute(line: string, api: ShellApi): void {
       return print(ls(cmd === 'll' || /-\w*l/.test(arg), api.runTyped))
 
     // the apps
+    case 'smolbrain':
+    case 'python':
+    case 'python3':
+    case 'pip': {
+      if (cmd === 'pip' && !/install\s+smolbrain/.test(arg)) return print(<span className={s.err}>pip: try `pip install smolbrain` 🙂</span>)
+      if (cmd !== 'pip' && arg && !/smolbrain|replays/.test(arg)) return print(<span className={s.err}>{cmd}: try `python ./smolbrain` 🙂</span>)
+      print(<span className={s.dimText}>{cmd === 'pip' ? 'Successfully installed smolbrain — opening it…' : 'smolbrain — opening the replays…'}</span>)
+      return api.open('/my-works/smolbrain', 380)
+    }
     case 'paragraph':
     case 'parag': {
       if (arg && !/paragraph|playground/.test(arg)) return print(<span className={s.err}>{cmd}: try `paragraph ./paragraph` 🙂</span>)
@@ -84,7 +93,7 @@ export function execute(line: string, api: ShellApi): void {
     }
     case 'cat': {
       if (!arg) return print(<span className={s.err}>cat: missing file operand</span>)
-      if (/^readme(\.md)?$/i.test(arg)) return print(<span>{'# my-works\nfive folders, five moods. `ls` to see them.'}</span>, s.pre)
+      if (/^readme(\.md)?$/i.test(arg)) return print(<span>{'# my-works\nsix folders, six moods. `ls` to see them.'}</span>, s.pre)
       const c = findDir(arg.replace(/\/?readme(\.md)?$/i, ''))
       if (!c) return print(<span className={s.err}>cat: {arg}: No such file or directory</span>)
       return print(

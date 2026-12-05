@@ -60,11 +60,12 @@ export const ls = (long: boolean, onRun: (cmd: string) => void): ReactNode =>
 const HELP: [string, string][] = [
   ['ls [-la]', 'list the folders'],
   ['tree', 'show the folder tree'],
+  ['python ./smolbrain', 'my deep learning library — replays of real runs'],
   ['paragraph ./paragraph', 'my programming language — write and run it here'],
   ['jvim ./web-app', 'open the web & app projects in the editor'],
   ['jigma ./ui-ux', 'open the UI/UX & graphic work in the design tool'],
   ['jiro ./draft', 'open the whiteboard — side projects & open source'],
-  ['cd <folder>', 'open a folder — paragraph, ai, web-app, ui-ux, draft'],
+  ['cd <folder>', 'open a folder — smolbrain, paragraph, ai, web-app, ui-ux, draft'],
   ['cat <folder>/README.md', 'read about a folder'],
   ['logo [size]', 'draw the .Ꝁ monogram in ASCII'],
   ['logo --full', 'draw the full logo (.Ꝁ Jonathan Gaius)'],

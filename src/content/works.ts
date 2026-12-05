@@ -17,6 +17,16 @@ export type WorkCategory = {
 
 export const categories: WorkCategory[] = [
   {
+    slug: 'smolbrain',
+    dir: 'smolbrain/',
+    title: 'smolbrain — a deep learning library that reads like a book',
+    readme:
+      'A deep learning library built from scratch, and a book that builds it chapter by chapter, in English and French: autograd, CNNs, transformers, a small GPT, a real pretrained LLM with LoRA and QLoRA, autoencoders, graph networks, GANs and diffusion. On PyPI: pip install smolbrain.',
+    tags: ['deep learning', 'Python', 'LLM', 'education', 'PyPI'],
+    projects: [{ slug: 'replays', name: 'replays' }],
+    featured: 'new · pip install',
+  },
+  {
     slug: 'paragraph',
     dir: 'paragraph/',
     title: 'Paragraph — my programming language',
@@ -24,7 +34,7 @@ export const categories: WorkCategory[] = [
       'A programming language that reads like a text, built from scratch: a compiler to x86-64 assembly, a runtime in C, and a second compiler written in Paragraph that compiles itself. Try it in the playground.',
     tags: ['compiler', 'x86-64', 'self-hosting', 'language design'],
     projects: [{ slug: 'playground', name: 'playground' }],
-    featured: 'new · try it',
+    featured: 'try it',
   },
   {
     slug: 'ai',

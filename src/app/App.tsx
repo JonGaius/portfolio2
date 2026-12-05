@@ -25,10 +25,11 @@ import WorkWebApp from '@/pages/works/web-app/WorkWebApp'
 import WorkUiux from '@/pages/works/ui-ux/WorkUiux'
 import WorkDraft from '@/pages/works/draft/WorkDraft'
 import WorkParagraph from '@/pages/works/paragraph/WorkParagraph'
+import WorkSmolbrain from '@/pages/works/smolbrain/WorkSmolbrain'
 import NotFound from '@/pages/not-found/NotFound'
 
 /** pages plein écran (éditeur…) : pas de contact fixé par-dessus */
-const FULLSCREEN = ['/my-works/paragraph', '/my-works/web-app', '/my-works/ui-ux', '/my-works/draft']
+const FULLSCREEN = ['/my-works/smolbrain', '/my-works/paragraph', '/my-works/web-app', '/my-works/ui-ux', '/my-works/draft']
 
 function Shell() {
   const location = useLocation()
@@ -71,6 +72,7 @@ function Shell() {
               <Route path="/my-works/ui-ux" element={<WorkUiux />} />
               <Route path="/my-works/draft" element={<WorkDraft />} />
               <Route path="/my-works/paragraph" element={<WorkParagraph />} />
+              <Route path="/my-works/smolbrain" element={<WorkSmolbrain />} />
               <Route path="/my-works/:slug" element={<NotFound />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

@@ -56,7 +56,7 @@ export async function playBoot({ print, wait, from, onRun }: Boot) {
   }
   print(
     <span>
-      <span className={s.accent}>my-works</span> — five folders, five moods. type <span className={s.helpCmd}>help</span>, or pick one:
+      <span className={s.accent}>my-works</span> — six folders, six moods. type <span className={s.helpCmd}>help</span>, or pick one:
     </span>,
     s.gap,
   )

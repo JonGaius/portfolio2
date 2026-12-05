@@ -14,6 +14,7 @@ export const focusField = (el: HTMLInputElement | null) => {
 export const COMMANDS = [
   'help',
   'ls',
+  'smolbrain',
   'paragraph',
   'tree',
   'jvim',
@@ -43,19 +44,21 @@ export const findDir = (arg = '') => {
 }
 
 /** folders that open in their own app rather than with `cd` */
-export const APP_FOLDERS = new Set(['paragraph', 'web-app', 'ui-ux', 'draft'])
+export const APP_FOLDERS = new Set(['smolbrain', 'paragraph', 'web-app', 'ui-ux', 'draft'])
 
-/** the command a folder opens with: its app (paragraph, jvim, jigma, jiro), or `cd` */
+/** the command a folder opens with: its app (smolbrain, paragraph, jvim, jigma, jiro), or `cd` */
 export const openCommand = (c: WorkCategory) =>
-  c.slug === 'paragraph'
-    ? 'paragraph ./paragraph'
-    : c.slug === 'web-app'
-      ? 'jvim ./web-app'
-      : c.slug === 'ui-ux'
-        ? 'jigma ./ui-ux'
-        : c.slug === 'draft'
-          ? 'jiro ./draft'
-          : `cd ${c.dir}`
+  c.slug === 'smolbrain'
+    ? 'python ./smolbrain'
+    : c.slug === 'paragraph'
+      ? 'paragraph ./paragraph'
+      : c.slug === 'web-app'
+        ? 'jvim ./web-app'
+        : c.slug === 'ui-ux'
+          ? 'jigma ./ui-ux'
+          : c.slug === 'draft'
+            ? 'jiro ./draft'
+            : `cd ${c.dir}`
 
 /** Tab: a single match completes the input, several are listed */
 export function complete(input: string): { value: string } | { options: string[] } | null {
