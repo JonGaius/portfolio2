@@ -6,18 +6,24 @@ export const smolbrain = {
   repo: 'https://github.com/JonGaius/smolbrain',
   book: 'https://jongaius.github.io/smolbrain/',
   pypi: 'https://pypi.org/project/smolbrain/',
+  /** the last chapter of the book: the same brain in PyTorch, and how to move */
+  pytorch: 'https://jongaius.github.io/smolbrain/book/to-pytorch',
+  version: '0.2.0',
   install: 'pip install smolbrain',
   /** what the library is, in a few lines (shown next to the code) */
   about: [
     'smolbrain is a deep learning library I wrote from scratch, and a book that builds it one chapter at a time. Every function says what it does: training is be_wrong_less(), backward() is find_who_to_blame(), and each keeps its PyTorch name as an alias.',
     'It goes all the way: autograd, convolutions, attention and transformers, a tokenizer and a small GPT, a real pretrained model (SmolLM2) with LoRA and 4-bit QLoRA, autoencoders, graph networks, GANs and diffusion.',
-    'It runs on a laptop: memory budgets, 4-bit weights and a small C engine compiled on first use. The book is in English and French, and so is the API: import smolbrain.fr.',
+    'It runs on a laptop: memory budgets, 4-bit weights and a small C engine compiled on first use. Since 0.2.0 it also runs on an NVIDIA graphics card, through CuPy: sb.run_on("gpu"). The book is in English and French, and so is the API: import smolbrain.fr.',
+    'It is made for learning, not for serious projects: for those, use PyTorch. The book ends with a bridge to it: the same brain written in both, line by line, and its weights carried over.',
   ],
   facts: [
+    ['version', '0.2.0 on PyPI'],
     ['written in', 'Python + NumPy, a little C'],
-    ['source', '14,333 lines, typed'],
-    ['tests', '637, Linux · macOS · Windows'],
-    ['book', '17 chapters, EN & FR'],
+    ['runs on', 'CPU · NVIDIA GPU (CuPy)'],
+    ['source', '14,654 lines, typed'],
+    ['tests', '653, Linux · macOS · Windows'],
+    ['book', '17 chapters + a bridge to PyTorch, EN & FR'],
     ['networks', 'MLP · CNN · RNN · transformer · LLM · VAE · GNN · GAN · diffusion'],
   ] as [string, string][],
 }

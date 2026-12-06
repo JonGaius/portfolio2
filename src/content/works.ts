@@ -21,7 +21,7 @@ export const categories: WorkCategory[] = [
     dir: 'smolbrain/',
     title: 'smolbrain — a deep learning library that reads like a book',
     readme:
-      'A deep learning library built from scratch, and a book that builds it chapter by chapter, in English and French: autograd, CNNs, transformers, a small GPT, a real pretrained LLM with LoRA and QLoRA, autoencoders, graph networks, GANs and diffusion. On PyPI: pip install smolbrain.',
+      'A deep learning library built from scratch, and a book that builds it chapter by chapter, in English and French: autograd, CNNs, transformers, a small GPT, a real pretrained LLM with LoRA and QLoRA, autoencoders, graph networks, GANs and diffusion, on the processor or an NVIDIA card. Made for learning: for serious projects, PyTorch, and the book ends with the bridge. On PyPI (0.2.0): pip install smolbrain.',
     tags: ['deep learning', 'Python', 'LLM', 'education', 'PyPI'],
     projects: [{ slug: 'replays', name: 'replays' }],
     featured: 'new · pip install',

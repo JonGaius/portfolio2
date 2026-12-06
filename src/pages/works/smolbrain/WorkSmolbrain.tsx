@@ -1,5 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ArrowClockwiseIcon, ArrowSquareOutIcon, BookOpenTextIcon, CheckIcon, CopyIcon, GithubLogoIcon, PackageIcon } from '@phosphor-icons/react'
+import {
+  ArrowClockwiseIcon,
+  ArrowRightIcon,
+  ArrowSquareOutIcon,
+  BookOpenTextIcon,
+  CheckIcon,
+  CopyIcon,
+  GithubLogoIcon,
+  PackageIcon,
+} from '@phosphor-icons/react'
 import { Page } from '@/features/navigation/Page'
 import { DualBack } from '@/features/app-window/DualBack'
 import { MacWindow } from '@/features/app-window/MacWindow'
@@ -76,7 +85,10 @@ export default function WorkSmolbrain() {
                 <GithubLogoIcon weight="fill" /> GitHub
               </a>
               <a href={smolbrain.pypi} target="_blank" rel="noreferrer">
-                <PackageIcon weight="fill" /> PyPI
+                <PackageIcon weight="fill" /> PyPI {smolbrain.version}
+              </a>
+              <a href={smolbrain.pytorch} target="_blank" rel="noreferrer">
+                <ArrowRightIcon weight="bold" /> then, PyTorch
               </a>
             </div>
             <p className={s.sideTitle} data-reveal>
